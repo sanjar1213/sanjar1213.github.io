@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Hisobchi SaaS landing</title>
+<meta name="claude:search" content="Kichik biznes uchun hisob-faktura xizmati: landing sahifa, kirish va ro'yxatdan o'tish formalari hamda kirgandan keyingi boshqaruv paneli (fakturalar jadvali, yangi faktura, holatlar, profil). Kobalt ko'k va oq, zamonaviy SaaS uslubi. Startap sayti, dashboard demo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#0b0d14,#eef1fb);--mute:light-dark(#4b5165,#a3aac2);--zone:light-dark(#f3f5fc,#10152b);--line:light-dark(#e1e5f2,#232b4a);--co:#1240e0;--coD:#0b2a9e;--coL:light-dark(#1240e0,#86a0ff);--card:light-dark(#fff,#0f1428);--ok:light-dark(#0d7a43,#5bd99a);--okB:light-dark(#dcf5e7,#12301f);--bad:light-dark(#b42318,#ff8a80);--badB:light-dark(#fde4e1,#3a1513);--warn:light-dark(#7a5200,#ffcc66);--warnB:light-dark(#fff1cc,#3a2c0a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5.2vw,58px)}h2{font-size:clamp(28px,3.6vw,42px)}h3{font-size:19px}
+p{margin:0}a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #ffb800;outline-offset:2px}
+.band{padding-block:clamp(52px,7vw,104px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:auto}
+.lead{color:var(--mute);font-size:18px;max-width:620px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font:600 15px Inter;text-decoration:none;border:0;cursor:pointer;background:var(--co);color:#fff;white-space:nowrap}
+.btn:hover{background:var(--coD)}
+.btn.w{background:#fff;color:var(--co)}.btn.w:hover{background:#e8edff}
+.btn.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.btn.o:hover{background:var(--zone)}
+.btn.glass{background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.btn[disabled]{opacity:.6;cursor:progress}
+/* nav */
+.nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:10px max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:26px}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px "Space Grotesk";text-decoration:none;margin-right:auto}
+.logo i{width:30px;height:30px;border-radius:8px;background:var(--co);color:#fff;display:grid;place-items:center;font-style:normal;font-size:16px}
+.nav .l{text-decoration:none;font-weight:500;color:var(--mute);padding:10px 0}.nav .l:hover{color:var(--ink)}
+/* hero */
+.hero{background:var(--co);color:#fff;padding-bottom:0;overflow:hidden;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:56px 56px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(28px,4vw,56px);align-items:end}
+.hero .txt{display:grid;gap:22px;padding-bottom:clamp(44px,6vw,88px)}
+.hero .txt p{font-size:18px;opacity:.9;max-width:520px}
+.chip{justify-self:start;display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:500;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.12)}
+.chip b{background:#fff;color:var(--co);border-radius:99px;padding:1px 8px;font-size:12px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.hero small{opacity:.8;font-size:14px}
+.browser{background:var(--card);color:var(--ink);border-radius:14px 14px 0 0;box-shadow:0 -20px 80px rgba(3,10,50,.45);overflow:hidden}
+.bar{height:38px;background:var(--zone);display:flex;align-items:center;gap:7px;padding:0 14px;border-bottom:1px solid var(--line)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.bar i+i{background:#febc2e}.bar i+i+i{background:#28c840}
+.bar span{margin-left:14px;font-size:12px;color:var(--mute);background:var(--card);border-radius:6px;padding:3px 12px}
+.mock{display:grid;grid-template-columns:140px minmax(0,1fr);min-height:360px;font-size:13px}
+.mock .sd{background:var(--zone);padding:16px 10px;display:grid;align-content:start;gap:3px}
+.mock .sd span{padding:7px 10px;border-radius:7px;color:var(--mute)}.mock .sd span.on{background:var(--co);color:#fff}
+.mock .mn{padding:18px;display:grid;gap:14px;align-content:start}
+.mk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mk div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.mk small{color:var(--mute);display:block;font-size:12px}.mk b{font:700 18px "Space Grotesk"}
+.mk em{font-style:normal;color:var(--ok);font-size:12px;font-weight:600}
+.mrow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:10px;padding:8px 12px;border-top:1px solid var(--line);align-items:center}
+.mt{border:1px solid var(--line);border-radius:10px;overflow:hidden}.mt .mrow:first-child{border-top:0;color:var(--mute);font-size:12px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.paid{background:var(--okB);color:var(--ok)}.wait{background:var(--warnB);color:var(--warn)}.late{background:var(--badB);color:var(--bad)}
+.logos{display:flex;flex-wrap:wrap;gap:12px 44px;justify-content:center;align-items:center;color:var(--mute);font:600 18px "Space Grotesk";padding:26px max(5vw,16px);border-bottom:1px solid var(--line)}
+.logos small{font:500 13px Inter;width:100%;text-align:center}
+/* features */
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;margin-top:40px}
+.feat div{border:1px solid var(--line);border-radius:16px;padding:26px;display:grid;gap:10px;align-content:start;background:var(--card)}
+.feat svg{width:42px;height:42px;padding:9px;border-radius:10px;background:var(--zone);color:var(--coL)}
+.feat p{color:var(--mute)}
+.zone{background:var(--zone)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px;margin-top:40px;counter-reset:s}
+.steps div{display:grid;gap:10px;align-content:start;border-top:2px solid var(--co);padding-top:18px}
+.steps div::before{counter-increment:s;content:"Qadam " counter(s);color:var(--coL);font-weight:600;font-size:14px}
+.steps p{color:var(--mute)}
+/* security band */
+.sec{background:#0a0d18;color:#eef1fb}
+.sec .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:start}
+.sec .lead{color:#a3aac2}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1px;background:#232b4a;border:1px solid #232b4a;border-radius:16px;overflow:hidden}
+.sg div{background:#0f1428;padding:24px;display:grid;gap:8px}
+.sg b{font:600 18px "Space Grotesk";color:#fff}.sg span{color:#a3aac2}
+/* pricing */
+.toggle{display:inline-flex;background:var(--zone);border-radius:12px;padding:4px;margin:24px 0 32px}
+.toggle button{min-height:44px;padding:0 18px;border:0;border-radius:9px;background:transparent;color:var(--ink);font:600 15px Inter;cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--card);color:var(--coL);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px}
+.plan{border:1.5px solid var(--line);border-radius:18px;padding:28px;display:grid;gap:16px;align-content:start;background:var(--card)}
+.plan.top{border-color:var(--co);box-shadow:0 20px 50px -20px rgba(18,64,224,.45)}
+.plan .pr{font:700 38px "Space Grotesk"}.plan .pr small{font:500 15px Inter;color:var(--mute)}
+.plan ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.plan li{padding-left:26px;position:relative}
+.plan li::before{content:"";position:absolute;left:2px;top:7px;width:10px;height:6px;border:2px solid var(--coL);border-top:0;border-right:0;transform:rotate(-45deg)}
+.tag{justify-self:start;background:var(--co);color:#fff;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px}
+details{border-bottom:1px solid var(--line);padding:18px 0}
+summary{font:600 18px "Space Grotesk";cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--coL)}details[open] summary::after{content:"–"}
+details p{color:var(--mute);margin-top:10px;max-width:760px}
+.cta{background:var(--co);color:#fff;text-align:center}
+.cta .wrap{display:grid;gap:18px;justify-items:center}.cta p{opacity:.9;font-size:18px}
+footer{padding:48px max(5vw,16px) 28px;color:var(--mute);font-size:15px;border-top:1px solid var(--line)}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:28px}
+footer b{color:var(--ink);display:block;margin-bottom:8px}
+footer a{display:block;text-decoration:none;padding:3px 0}footer a:hover{color:var(--ink)}
+.copy{max-width:1200px;margin:32px auto 0;padding-top:20px;border-top:1px solid var(--line);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.note{font-size:13px;color:var(--mute);margin-top:16px}
+/* auth */
+.auth{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);min-height:100vh}
+.auth aside{background:var(--co);color:#fff;padding:clamp(28px,5vw,64px);display:flex;flex-direction:column;gap:28px;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:56px 56px}
+.auth aside .logo i{background:#fff;color:var(--co)}
+.auth aside ul{list-style:none;padding:0;margin:0;display:grid;gap:14px;font-size:17px}
+.auth aside li{display:flex;gap:12px}.auth aside li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:13px}
+.inv{background:#fff;color:#0b0d14;border-radius:14px;padding:20px;max-width:360px;box-shadow:0 20px 50px rgba(0,0,0,.25);margin-top:auto;display:grid;gap:8px;font-size:14px}
+.inv div{display:flex;justify-content:space-between;gap:10px}.inv hr{border:0;border-top:1px dashed #cfd5e6;margin:4px 0;width:100%}
+.authm{display:grid;place-items:center;padding:clamp(24px,5vw,64px) max(5vw,16px)}
+.form{width:100%;max-width:440px;display:grid;gap:16px}
+.form .back{text-decoration:none;color:var(--mute);font-weight:500;justify-self:start;padding:8px 0}
+.form h1{font-size:clamp(30px,4vw,40px)}
+.form .sub{color:var(--mute)}
+.form .sub a{color:var(--coL);font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+input,select{font:16px Inter;min-height:48px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+input:focus,select:focus{border-color:var(--co);outline:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--co) 22%,transparent)}
+input[aria-invalid=true]{border-color:var(--bad)}
+.e{color:var(--bad);font-size:13px;font-weight:500;min-height:0}.e:empty{display:none}
+.pw{position:relative}.pw input{padding-right:84px}
+.pw button{position:absolute;right:6px;top:50%;transform:translateY(-50%);min-height:38px;padding:0 10px;border:0;border-radius:8px;background:var(--zone);color:var(--ink);font:600 13px Inter;cursor:pointer}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px}.chk input{width:20px;min-height:20px;height:20px;margin-top:2px;accent-color:var(--co)}
+.between{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.link{background:none;border:0;color:var(--coL);font:600 14px Inter;cursor:pointer;padding:8px 0}
+.meter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:2px}.meter i{height:5px;border-radius:9px;background:var(--line)}
+.meter[data-s="1"] i:nth-child(-n+1){background:var(--bad)}.meter[data-s="2"] i:nth-child(-n+2){background:#e8a200}.meter[data-s="3"] i:nth-child(-n+3){background:#3b82f6}.meter[data-s="4"] i{background:var(--ok)}
+.hint{font-size:13px;color:var(--mute);font-weight:500}
+.demo{border:1.5px dashed var(--line);border-radius:12px;padding:14px;display:grid;gap:8px;font-size:14px;background:var(--zone)}
+.demo code{font:600 14px ui-monospace,Menlo,monospace}
+.alert{border-radius:10px;padding:12px 14px;font-size:14px;font-weight:500;background:var(--badB);color:var(--bad)}.alert:empty{display:none}
+.alert.okk{background:var(--okB);color:var(--ok)}
+/* app */
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh;background:var(--zone)}
+.side{background:var(--card);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.side .logo{padding:6px 8px 18px;margin:0}
+.side button.nv{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:9px;border:0;background:transparent;color:var(--mute);font:500 15px Inter;cursor:pointer;text-align:left}
+.side button.nv:hover,.side button.nv.on{background:var(--zone);color:var(--ink)}
+.side svg{width:18px;height:18px;flex:none}
+.me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 8px;border-top:1px solid var(--line)}
+.av{width:38px;height:38px;border-radius:50%;background:var(--co);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.me div{display:grid;font-size:14px;line-height:1.3}.me small{color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.amain{padding:clamp(18px,3vw,36px);display:grid;gap:22px;align-content:start}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.top h1{font-size:clamp(26px,3vw,34px)}.top p{color:var(--mute)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.kp .panel{display:grid;gap:4px}.kp small{color:var(--mute);font-weight:500}.kp b{font:700 24px "Space Grotesk"}
+.grid2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel h3{margin-bottom:14px}
+.sbar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--line)}
+.sbar i{display:block;height:100%}.sbar .paid{background:#16a34a}.sbar .wait{background:#e8a200}.sbar .late{background:#dc2626}
+.leg{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:14px}
+.leg span{display:flex;align-items:center;gap:8px}.leg i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.tc{display:grid;gap:12px}
+.tc div{display:grid;gap:5px}.tc p{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.tc s{display:block;height:8px;border-radius:9px;background:var(--zone);text-decoration:none}.tc s i{display:block;height:100%;border-radius:9px;background:var(--co)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.tools input{max-width:260px}
+.fl{display:flex;gap:6px;flex-wrap:wrap;margin-right:auto}
+.fl button{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px Inter;cursor:pointer}
+.fl button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tbl{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:var(--mute);font-weight:500;font-size:13px;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.act{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.mini{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px Inter;cursor:pointer}
+.mini.p{background:var(--co);color:#fff;border-color:var(--co)}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;margin:0;font-size:15px}dt{color:var(--mute)}dd{margin:0;font-weight:500;overflow-wrap:anywhere}
+dialog{border:0;border-radius:18px;padding:0;width:min(460px,calc(100% - 32px));background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(5,10,30,.55)}
+dialog form{padding:26px;display:grid;gap:14px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0b0d14;color:#fff;border-radius:12px;padding:10px 10px 10px 18px;display:flex;gap:14px;align-items:center;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:calc(100% - 32px)}
+.toast button{background:#fff;color:#0b0d14;border:0;border-radius:8px;min-height:38px;padding:0 12px;font:600 14px Inter;cursor:pointer}
+@media(max-width:960px){.hero .wrap,.auth,.sec .wrap,.grid2{grid-template-columns:minmax(0,1fr)}.nav .l{display:none}.auth aside{min-height:auto}.auth aside .inv,.auth aside ul{display:none}}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px}.side .logo{padding:0;margin-right:auto}.side button.nv{display:none}.me{margin:0;border:0;padding:0}.me div{display:none}}
+@media(max-width:560px){.mock{grid-template-columns:minmax(0,1fr)}.mock .sd{display:none}.mk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mk div:last-child{display:none}.two{grid-template-columns:minmax(0,1fr)}.nav .wrap{gap:10px}.nav .btn{padding:0 14px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.act{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<!-- ============ LANDING ============ -->
+<div id="v-home">
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#"><i>H</i>Hisobchi</a>
+  <a class="l" href="#imkoniyatlar">Imkoniyatlar</a><a class="l" href="#xavfsizlik">Xavfsizlik</a><a class="l" href="#narxlar">Narxlar</a><a class="l" href="#savollar">Savollar</a>
+  <a class="btn o" id="nav-in" href="#kirish">Kirish</a><a class="btn" id="nav-up" href="#royxat">Boshlash</a>
+</div></nav>
+
+<header class="band hero"><div class="wrap">
+  <div class="txt">
+    <span class="chip"><b>Yangi</b>Telegram orqali avtomatik eslatmalar</span>
+    <h1>Hisob-fakturalar va to'lovlar bitta panelda</h1>
+    <p>Hisobchi kichik biznes uchun moliya yordamchisi. Faktura yarating, mijozga yuboring va kim to'lamaganini bir qarashda ko'ring.</p>
+    <div class="row"><a class="btn w" href="#royxat">14 kun bepul sinash</a><a class="btn glass" href="#kirish">Demo hisobga kirish</a></div>
+    <small>Karta talab qilinmaydi · 2 daqiqada sozlanadi</small>
+  </div>
+  <div class="browser" aria-label="Boshqaruv paneli ko'rinishi">
+    <div class="bar"><i></i><i></i><i></i><span>app.hisobchi.uz/panel</span></div>
+    <div class="mock">
+      <div class="sd"><span class="on">Umumiy</span><span>Fakturalar</span><span>Mijozlar</span><span>Profil</span></div>
+      <div class="mn">
+        <div class="mk"><div><small>To'langan</small><b>48,2 mln</b> <em>+12%</em></div><div><small>Kutilmoqda</small><b>9,6 mln</b></div><div><small>Kechikkan</small><b>2,1 mln</b></div></div>
+        <div class="mt">
+          <div class="mrow"><span>Mijoz</span><span>Summa</span><span>Holat</span></div>
+          <div class="mrow"><span>Navro'z Market</span><span>4 200 000</span><span class="pill paid">To'langan</span></div>
+          <div class="mrow"><span>Bek Logistics</span><span>2 750 000</span><span class="pill wait">Kutilmoqda</span></div>
+          <div class="mrow"><span>Samo Studio</span><span>1 100 000</span><span class="pill late">Kechikkan</span></div>
+          <div class="mrow"><span>Oqsaroy Print</span><span>3 600 000</span><span class="pill paid">To'langan</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></header>
+
+<div class="logos"><span>Navro'z Market</span><span>Oqsaroy Print</span><span>Bek Logistics</span><span>Ipak Yo'li Café</span><span>Samo Studio</span><small>Kompaniya nomlari namuna sifatida o'ylab topilgan</small></div>
+
+<section class="band" id="imkoniyatlar"><div class="wrap">
+  <h2>Moliya ishlariga ketadigan vaqtni qisqartiring</h2>
+  <p class="lead">Excel jadvallari va qo'lda yuboriladigan eslatmalar o'rniga hammasi bitta joyda.</p>
+  <div class="feat" id="feat"></div>
+</div></section>
+
+<section class="band zone"><div class="wrap">
+  <h2>Uch qadamda ishga tushiring</h2>
+  <div class="steps">
+    <div><h3>Ro'yxatdan o'ting</h3><p>Kompaniya nomi va STIR raqamini kiriting. Faktura shabloni avtomatik to'ldiriladi.</p></div>
+    <div><h3>Mijozlarni qo'shing</h3><p>Ro'yxatni Excel'dan yuklang yoki birinchi fakturani yaratayotganda qo'shing.</p></div>
+    <div><h3>Fakturani yuboring</h3><p>Mijoz havola oladi va Click, Payme yoki karta orqali to'laydi. Holat o'zi yangilanadi.</p></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="xavfsizlik"><div class="wrap">
+  <div><h2>Ma'lumotlaringiz himoyalangan</h2><p class="lead">Moliyaviy ma'lumot ishonchni talab qiladi. Xavfsizlik mahsulotning har bir qatlamida o'ylangan.</p></div>
+  <div class="sg">
+    <div><b>Parollar xeshlanadi</b><span>Parollar ochiq holda saqlanmaydi: tuz qo'shilgan PBKDF2 xesh ishlatiladi.</span></div>
+    <div><b>Urinishlar cheklangan</b><span>5 ta noto'g'ri urinishdan keyin kirish vaqtincha bloklanadi.</span></div>
+    <div><b>Sessiya muddati</b><span>"Eslab qolish" belgilanmasa, sessiya 30 daqiqadan keyin tugaydi.</span></div>
+    <div><b>Rollar va huquqlar</b><span>Buxgalter va menejerlarga faqat kerakli bo'limlarga ruxsat beriladi.</span></div>
+  </div>
+</div></section>
+
+<section class="band" id="narxlar"><div class="wrap">
+  <h2>Oddiy va shaffof narxlar</h2>
+  <p class="lead">Istalgan vaqtda tarifni almashtiring yoki bekor qiling.</p>
+  <div class="toggle" role="group" aria-label="To'lov davri"><button type="button" id="mo" aria-pressed="true">Oylik</button><button type="button" id="yr" aria-pressed="false">Yillik, −20%</button></div>
+  <div class="plans" id="plans"></div>
+</div></section>
+
+<section class="band zone" id="savollar"><div class="wrap" style="max-width:880px">
+  <h2>Ko'p beriladigan savollar</h2>
+  <div id="faq" style="margin-top:18px"></div>
+</div></section>
+
+<section class="band cta"><div class="wrap">
+  <h2>Bugun boshlang, 14 kun bepul</h2>
+  <p>Hisob ochish bir daqiqa oladi. Karta kerak emas.</p>
+  <div class="row" style="justify-content:center"><a class="btn w" href="#royxat">Ro'yxatdan o'tish</a><a class="btn glass" href="#kirish">Kirish</a></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="#" style="margin-bottom:10px"><i>H</i>Hisobchi</a>Kichik biznes uchun hisob-faktura va to'lovlar xizmati.</div>
+  <div><b>Mahsulot</b><a href="#imkoniyatlar">Imkoniyatlar</a><a href="#narxlar">Narxlar</a><a href="#xavfsizlik">Xavfsizlik</a></div>
+  <div><b>Hisob</b><a href="#kirish">Kirish</a><a href="#royxat">Ro'yxatdan o'tish</a><a href="#savollar">Yordam</a></div>
+  <div><b>Aloqa</b>Toshkent<br>+998 71 555 00 00</div>
+</div>
+<div class="copy"><span>© 2026 Hisobchi</span><span>Portfolio uchun yaratilgan demo loyiha: kompaniya, mijozlar va raqamlar namuna.</span></div>
+</footer>
+</div>
+
+<!-- ============ AUTH ============ -->
+<div id="v-auth" class="auth" hidden>
+  <aside>
+    <a class="logo" href="#"><i>H</i>Hisobchi</a>
+    <h2>Moliyangiz doim nazorat ostida</h2>
+    <ul><li>Fakturani 30 soniyada yarating</li><li>Kechikkan to'lovlarni darhol ko'ring</li><li>Mijozlarga avtomatik eslatmalar</li></ul>
+    <div class="inv" aria-hidden="true">
+      <div><b>Faktura #1042</b><span class="pill paid">To'langan</span></div>
+      <hr><div><span>Veb-sayt xizmati</span><span>3 000 000</span></div><div><span>QQS 12%</span><span>360 000</span></div>
+      <hr><div><b>Jami</b><b>3 360 000 so'm</b></div>
+    </div>
+  </aside>
+  <main class="authm">
+    <form class="form" id="f-in" novalidate autocomplete="on">
+      <a class="back" href="#">← Bosh sahifa</a>
+      <h1>Hisobga kirish</h1>
+      <p class="sub">Hisobingiz yo'qmi? <a href="#royxat">Ro'yxatdan o'ting</a></p>
+      <div class="demo"><span>Demo hisob: <code>demo@hisobchi.uz</code> / <code>Demo2026!</code></span><button type="button" class="link" id="fill" style="justify-self:start">Demo ma'lumotlarni to'ldirish</button></div>
+      <p class="alert" id="in-a" role="alert"></p>
+      <label for="in-em">Email<input id="in-em" name="em" type="email" autocomplete="username" maxlength="254" required></label>
+      <label for="in-pw">Parol<span class="pw"><input id="in-pw" name="pw" type="password" autocomplete="current-password" maxlength="128" required><button type="button" class="eye" aria-pressed="false" aria-controls="in-pw">Ko'rsatish</button></span></label>
+      <div class="between"><label class="chk" for="in-rem"><input id="in-rem" name="rem" type="checkbox">Meni eslab qol</label><button type="button" class="link" id="forgot">Parolni unutdingizmi?</button></div>
+      <button class="btn" type="submit" id="in-b">Kirish</button>
+    </form>
+
+    <form class="form" id="f-up" novalidate autocomplete="on" hidden>
+      <a class="back" href="#">← Bosh sahifa</a>
+      <h1>Hisob yaratish</h1>
+      <p class="sub">Hisobingiz bormi? <a href="#kirish">Kirish</a></p>
+      <p class="alert" id="up-a" role="alert"></p>
+      <div class="two">
+        <label for="up-co">Kompaniya nomi<input id="up-co" name="co" maxlength="80" autocomplete="organization"><span class="e" data-e="co"></span></label>
+        <label for="up-stir">STIR<input id="up-stir" name="stir" inputmode="numeric" maxlength="9" placeholder="9 ta raqam"><span class="e" data-e="stir"></span></label>
+      </div>
+      <label for="up-nm">Ism va familiya<input id="up-nm" name="nm" maxlength="60" autocomplete="name"><span class="e" data-e="nm"></span></label>
+      <div class="two">
+        <label for="up-em">Ish emaili<input id="up-em" name="em" type="email" maxlength="254" autocomplete="email"><span class="e" data-e="em"></span></label>
+        <label for="up-ph">Telefon<input id="up-ph" name="ph" type="tel" inputmode="tel" value="+998 " maxlength="17" autocomplete="tel"><span class="e" data-e="ph"></span></label>
+      </div>
+      <label for="up-plan">Tarif<select id="up-plan" name="plan"><option value="start">Boshlang'ich (bepul)</option><option value="biz">Biznes</option><option value="corp">Korporativ</option></select></label>
+      <label for="up-pw">Parol<span class="pw"><input id="up-pw" name="pw" type="password" autocomplete="new-password" maxlength="128"><button type="button" class="eye" aria-pressed="false" aria-controls="up-pw">Ko'rsatish</button></span>
+        <span class="meter" id="meter" data-s="0" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="hint" id="mt">Kamida 8 belgi, harf va raqam</span><span class="e" data-e="pw"></span></label>
+      <label for="up-pw2">Parolni tasdiqlang<input id="up-pw2" name="pw2" type="password" autocomplete="new-password" maxlength="128"><span class="e" data-e="pw2"></span></label>
+      <label class="chk" for="up-ok"><input id="up-ok" name="ok" type="checkbox">Foydalanish shartlari va maxfiylik siyosatiga roziman</label><span class="e" data-e="ok"></span>
+      <button class="btn" type="submit" id="up-b">Hisob yaratish</button>
+    </form>
+  </main>
+</div>
+
+<!-- ============ APP ============ -->
+<div id="v-app" class="app" hidden>
+  <aside class="side">
+    <a class="logo" href="#"><i>H</i>Hisobchi</a>
+    <button class="nv on" type="button" data-go="a-over"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5"/></svg>Umumiy ko'rinish</button>
+    <button class="nv" type="button" data-go="a-inv"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 2h7l4 4v12H5z"/><path d="M8 10h6M8 14h6"/></svg>Fakturalar</button>
+    <button class="nv" type="button" data-go="a-prof"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="7" r="4"/><path d="M3 18a7 7 0 0114 0"/></svg>Profil</button>
+    <div class="me"><span class="av" id="a-av"></span><div><b id="a-user"></b><small id="a-co"></small></div></div>
+  </aside>
+  <main class="amain">
+    <div class="top" id="a-over"><div><h1 id="a-hi"></h1><p id="a-date"></p></div><div class="row"><button class="btn" type="button" id="new">+ Yangi faktura</button><button class="btn o" type="button" id="out">Chiqish</button></div></div>
+    <div class="kp">
+      <div class="panel"><small>To'langan</small><b id="k-paid"></b></div>
+      <div class="panel"><small>Kutilmoqda</small><b id="k-wait"></b></div>
+      <div class="panel"><small>Kechikkan</small><b id="k-late" style="color:var(--bad)"></b></div>
+      <div class="panel"><small>Fakturalar soni</small><b id="k-n"></b></div>
+    </div>
+    <div class="grid2">
+      <div class="panel"><h3>Summalar holati bo'yicha</h3><div class="sbar" id="k-bar"></div><div class="leg" id="k-leg"></div></div>
+      <div class="panel"><h3>Eng yirik mijozlar</h3><div class="tc" id="k-top"></div></div>
+    </div>
+    <div class="panel" id="a-inv">
+      <div class="tools"><h3 style="margin:0 auto 0 0">Fakturalar</h3></div>
+      <div class="tools"><div class="fl" role="group" aria-label="Holat bo'yicha saralash" id="fl"></div><input type="search" id="q" placeholder="Mijoz bo'yicha qidirish" aria-label="Mijoz bo'yicha qidirish" maxlength="80"></div>
+      <div class="tbl"><table class="stack"><thead><tr><th>Raqam</th><th>Mijoz</th><th>Summa</th><th>Muddat</th><th>Holat</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+    </div>
+    <div class="panel" id="a-prof"><h3>Kompaniya profili</h3><dl><dt>Kompaniya</dt><dd id="p-co"></dd><dt>STIR</dt><dd id="p-stir"></dd><dt>Mas'ul shaxs</dt><dd id="p-nm"></dd><dt>Email</dt><dd id="p-em"></dd><dt>Telefon</dt><dd id="p-ph"></dd><dt>Tarif</dt><dd id="p-plan"></dd></dl>
+      <p class="note">Demo rejim: ma'lumotlar faqat shu brauzerda saqlanadi va serverga yuborilmaydi.</p></div>
+  </main>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlg-h">
+  <form id="f-new" novalidate>
+    <h3 id="dlg-h">Yangi faktura</h3>
+    <label for="n-c">Mijoz<input id="n-c" name="c" maxlength="80"><span class="e" data-e="c"></span></label>
+    <div class="two">
+      <label for="n-s">Summa, so'm<input id="n-s" name="s" inputmode="numeric" maxlength="15" placeholder="1 500 000"><span class="e" data-e="s"></span></label>
+      <label for="n-d">To'lov muddati<input id="n-d" name="d" type="date"><span class="e" data-e="d"></span></label>
+    </div>
+    <label for="n-st">Holat<select id="n-st" name="st"><option value="wait">Kutilmoqda</option><option value="paid">To'langan</option></select></label>
+    <div class="row" style="justify-content:flex-end"><button class="btn o" type="button" id="n-x">Bekor qilish</button><button class="btn" type="submit">Saqlash</button></div>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status" hidden><span id="t-m"></span><button type="button" id="t-u">Qaytarish</button></div>
+
+<script>
+{
+/* ---------- yordamchilar ---------- */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+// Xavfsiz DOM yaratish: matnlar faqat text node sifatida qo'shiladi (XSS yo'q)
+const h=(t,p,...c)=>{const e=document.createElement(t);for(const k in p||{}){const v=p[k];if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':String(v))}for(const x of c.flat())if(x!=null&&x!==false)e.append(x instanceof Node?x:String(x));return e};
+const store=n=>({get(k,d){try{const v=window[n].getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{window[n].setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{window[n].removeItem(k)}catch(e){}}});
+const LS=store('localStorage'),SS=store('sessionStorage');
+const isObj=o=>!!o&&typeof o==='object'&&!Array.isArray(o);
+const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const money=n=>Math.round(n).toLocaleString('ru-RU').replace(/\s/g,' ')+" so'm";
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>iso(new Date());
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const dmy=s=>s.split('-').reverse().join('.');
+const fmtPh=d=>'+'+[d.slice(0,3),d.slice(3,5),d.slice(5,8),d.slice(8,10),d.slice(10,12)].filter(Boolean).join(' ');
+
+/* ---------- kripto: PBKDF2 xesh ---------- */
+const cryptoOk=!!(window.crypto&&crypto.subtle&&crypto.getRandomValues);
+const enc=new TextEncoder();
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const newSalt=()=>hex(crypto.getRandomValues(new Uint8Array(16)).buffer);
+async function derive(pw,salt){const k=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveBits']);return hex(await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:150000,hash:'SHA-256'},k,256))}
+const same=(a,b)=>{if(typeof a!=='string'||typeof b!=='string'||a.length!==b.length)return false;let r=0;for(let i=0;i<a.length;i++)r|=a.charCodeAt(i)^b.charCodeAt(i);return r===0};
+
+const RE={em:/^[^\s@<>"'`]{1,64}@[^\s@<>"'`]{1,180}\.[a-z]{2,24}$/i,stir:/^\d{9}$/,ph:/^998\d{9}$/};
+const PLANS={start:"Boshlang'ich",biz:"Biznes",corp:"Korporativ"};
+const pwOk=p=>p.length>=8&&/[a-z]/i.test(p)&&/\d/.test(p);
+
+/* ---------- foydalanuvchilar ---------- */
+let users=LS.get('hs-users',{});if(!isObj(users))users={};
+const saveUsers=()=>LS.set('hs-users',users);
+const DEMO={em:'demo@hisobchi.uz',pw:'Demo2026!'};
+const ready=(async()=>{if(!cryptoOk||has(users,DEMO.em))return;const s=newSalt();users[DEMO.em]={nm:'Demo Foydalanuvchi',co:"Navro'z Savdo MChJ",stir:'301234567',ph:'998905550000',plan:'biz',salt:s,hash:await derive(DEMO.pw,s),at:today()};saveUsers()})();
+
+/* ---------- sessiya ---------- */
+function sess(){for(const S of [SS,LS]){const s=S.get('hs-sess',null);if(isObj(s)&&typeof s.e==='string'&&typeof s.x==='number'&&s.x>Date.now()&&has(users,s.e))return s.e;S.del('hs-sess')}return null}
+function startSess(em,keep){SS.del('hs-sess');LS.del('hs-sess');(keep?LS:SS).set('hs-sess',{e:em,x:Date.now()+(keep?7*864e5:30*6e4)})}
+function endSess(){SS.del('hs-sess');LS.del('hs-sess')}
+
+/* ---------- marshrutlash ---------- */
+const V={home:$('#v-home'),auth:$('#v-auth'),app:$('#v-app')};
+const show=k=>{for(const n in V)V[n].hidden=n!==k};
+function route(){
+  const r=location.hash.slice(1);
+  if(r==='panel'){if(!sess()){location.hash='kirish';return}show('app');renderApp();window.scrollTo(0,0);return}
+  if(r==='kirish'||r==='royxat'){if(sess()){location.hash='panel';return}show('auth');$('#f-in').hidden=r!=='kirish';$('#f-up').hidden=r!=='royxat';window.scrollTo(0,0);const f=r==='kirish'?$('#in-em'):$('#up-co');f.focus({preventScroll:true});return}
+  show('home');const on=!!sess();$('#nav-in').hidden=on;$('#nav-up').textContent=on?'Panelga o\'tish':'Boshlash';$('#nav-up').setAttribute('href',on?'#panel':'#royxat');
+  const t=r&&document.getElementById(r);if(t&&V.home.contains(t))t.scrollIntoView();else if(!r)window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+
+/* ---------- landing kontenti (statik ma'lumot) ---------- */
+const I={doc:'<path d="M10 4h14l8 8v24H10z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M15 20h12M15 26h12M15 14h6" stroke="currentColor" stroke-width="3"/>',bell:'<path d="M12 28V18a8 8 0 0116 0v10l3 3H9z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 34a3 3 0 006 0" stroke="currentColor" stroke-width="3" fill="none"/>',card:'<rect x="5" y="10" width="30" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M5 16h30" stroke="currentColor" stroke-width="4"/>',chart:'<path d="M7 33h27M11 28V20M18 28V12M25 28v-6M32 28V8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>',users:'<circle cx="15" cy="14" r="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6 32a9 9 0 0118 0" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="28" cy="16" r="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 25a7 7 0 018 7" fill="none" stroke="currentColor" stroke-width="3"/>',exp:'<path d="M20 6v20M12 18l8 8 8-8M8 32h24" fill="none" stroke="currentColor" stroke-width="3"/>'};
+const FE=[["doc","Professional fakturalar","Logotipingiz bilan PDF faktura. QQS va chegirmalar avtomatik hisoblanadi."],["bell","Avtomatik eslatmalar","Muddat yaqinlashganda mijozga Telegram va email orqali eslatma boradi."],["card","Onlayn to'lov","Click, Payme va bank kartalari. To'lov tushgach faktura holati o'zi yangilanadi."],["chart","Aniq hisobotlar","Tushum, qarzdorlik va eng yirik mijozlar bitta sahifada."],["users","Jamoa bilan ishlash","Buxgalter va menejerlarga alohida huquqlar bering."],["exp","Eksport","Barcha ma'lumotlarni Excel yoki CSV formatida yuklab oling."]];
+$('#feat').innerHTML=FE.map(([i,t,d])=>`<div><svg viewBox="0 0 40 40" aria-hidden="true">${I[i]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+const PL=[["start","Boshlang'ich",0,"Yakka tadbirkorlar uchun",["Oyiga 10 ta faktura","1 foydalanuvchi","Email eslatmalar"],"Bepul boshlash"],["biz","Biznes",149000,"O'sib borayotgan jamoalar uchun",["Cheksiz fakturalar","5 foydalanuvchi","Telegram eslatmalar","Onlayn to'lov"],"14 kun bepul",1],["corp","Korporativ",399000,"Katta kompaniyalar uchun",["Biznes tarifidagi hammasi","Cheksiz foydalanuvchi","API va 1C integratsiya","Shaxsiy menejer"],"Tanlash"]];
+let yr=false;
+const fmt=n=>n.toLocaleString('ru-RU').replace(/\s/g,' ');
+function plans(){$('#plans').innerHTML=PL.map(([k,n,p,d,f,b,top])=>`<div class="plan${top?' top':''}">${top?'<span class="tag">Eng mashhur</span>':''}<h3>${n}</h3><p style="color:var(--mute)">${d}</p><div class="pr">${p?fmt(yr?Math.round(p*.8/1000)*1000:p):'0'} <small>so'm / oy</small></div><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn${top?'':' o'}" href="#royxat" data-plan="${k}">${b}</a></div>`).join('');$('#mo').setAttribute('aria-pressed',String(!yr));$('#yr').setAttribute('aria-pressed',String(yr))}
+$('#mo').addEventListener('click',()=>{yr=false;plans()});$('#yr').addEventListener('click',()=>{yr=true;plans()});plans();
+$('#plans').addEventListener('click',e=>{const a=e.target.closest('[data-plan]');if(a&&has(PLANS,a.dataset.plan))$('#up-plan').value=a.dataset.plan});
+const FQ=[["Sinov muddatidan keyin nima bo'ladi?","14 kundan so'ng tarifni tanlaysiz yoki bepul Boshlang'ich tarifda qolasiz. Ma'lumotlaringiz o'chirilmaydi."],["Parolim qanday saqlanadi?","Parol hech qachon ochiq holda saqlanmaydi. Uning o'rniga tuz qo'shilgan xesh saqlanadi, uni orqaga qaytarib bo'lmaydi."],["Ma'lumotlarimni eksport qila olamanmi?","Ha, istalgan vaqtda barcha fakturalar va mijozlarni Excel yoki CSV formatida yuklab olasiz."],["Qaysi to'lov tizimlari qo'llab-quvvatlanadi?","Click, Payme, Uzcard va Humo kartalari. Pul to'g'ridan-to'g'ri hisobingizga tushadi."]];
+$('#faq').innerHTML=FQ.map(([q,a],i)=>`<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+/* ---------- forma yordamchilari ---------- */
+const fe=(f,n,m)=>{const s=f.querySelector(`[data-e="${n}"]`);if(s)s.textContent=m||'';const el=f.elements[n];if(el)el.setAttribute('aria-invalid',m?'true':'false')};
+$$('.eye').forEach(b=>b.addEventListener('click',()=>{const i=document.getElementById(b.getAttribute('aria-controls'));const on=i.type==='password';i.type=on?'text':'password';b.textContent=on?'Yashirish':'Ko\'rsatish';b.setAttribute('aria-pressed',String(on))}));
+const busy=(b,on,t)=>{b.disabled=on;if(t)b.textContent=t};
+
+/* ---------- kirish ---------- */
+$('#fill').addEventListener('click',()=>{$('#in-em').value=DEMO.em;$('#in-pw').value=DEMO.pw});
+$('#forgot').addEventListener('click',()=>{const a=$('#in-a');a.className='alert okk';a.textContent="Agar bu email ro'yxatdan o'tgan bo'lsa, tiklash havolasi yuboriladi. (Demo: xat yuborilmaydi.)"});
+$('#f-in').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,a=$('#in-a'),b=$('#in-b');a.className='alert';a.textContent='';
+  if(!cryptoOk){a.textContent="Brauzeringiz xavfsiz kirishni qo'llab-quvvatlamaydi.";return}
+  const lk=SS.get('hs-lock',{n:0,u:0});const L=isObj(lk)?lk:{n:0,u:0};
+  if(L.u>Date.now()){a.textContent=`Juda ko'p urinish. ${Math.ceil((L.u-Date.now())/1000)} soniyadan keyin qayta urinib ko'ring.`;return}
+  const em=f.elements.em.value.trim().toLowerCase(),pw=f.elements.pw.value;
+  if(!em||!pw){a.textContent='Email va parolni kiriting.';return}
+  busy(b,true,'Tekshirilmoqda…');await ready;
+  const u=has(users,em)?users[em]:null;
+  const hv=await derive(pw,u?u.salt:'0'.repeat(32)); // foydalanuvchi bo'lmasa ham bir xil vaqt sarflanadi
+  busy(b,false,'Kirish');
+  if(!u||!same(hv,u.hash)){L.n=(L.n|0)+1;if(L.n>=5){L.u=Date.now()+60000;L.n=0}SS.set('hs-lock',L);a.textContent="Email yoki parol noto'g'ri.";f.elements.pw.value='';f.elements.pw.focus();return}
+  SS.del('hs-lock');startSess(em,f.elements.rem.checked);f.reset();location.hash='panel';
+});
+
+/* ---------- ro'yxatdan o'tish ---------- */
+const ph=$('#up-ph');
+ph.addEventListener('input',()=>{let d=ph.value.replace(/\D/g,'');if(!d.startsWith('998'))d='998'+d;ph.value=fmtPh(d.slice(0,12))});
+function strength(p){let s=0;if(p.length>=8)s++;if(p.length>=12)s++;if(/[a-z]/.test(p)&&/[A-Z]/.test(p))s++;if(/\d/.test(p)&&/[^a-z0-9]/i.test(p))s++;if(!pwOk(p))s=Math.min(s,1);$('#meter').dataset.s=p?String(Math.max(s,1)):'0';$('#mt').textContent=p?['','Zaif parol','O\'rtacha parol','Yaxshi parol','Kuchli parol'][Math.max(s,1)]:'Kamida 8 belgi, harf va raqam'}
+$('#up-pw').addEventListener('input',e=>strength(e.target.value));
+$('#up-stir').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\D/g,'').slice(0,9)});
+$('#f-up').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,v=n=>f.elements[n].value.trim(),a=$('#up-a');a.textContent='';
+  if(!cryptoOk){a.textContent="Brauzeringiz xavfsiz ro'yxatdan o'tishni qo'llab-quvvatlamaydi.";return}
+  await ready;
+  const em=v('em').toLowerCase(),phn=v('ph').replace(/\D/g,''),pw=f.elements.pw.value;
+  const er={co:v('co').length<2?'Kompaniya nomini kiriting':'',stir:RE.stir.test(v('stir'))?'':"STIR 9 ta raqamdan iborat",nm:v('nm').length<2?'Ism va familiyani kiriting':'',em:!RE.em.test(em)?"To'g'ri email kiriting":has(users,em)?'Bu email bilan hisob allaqachon mavjud':'',ph:RE.ph.test(phn)?'':"Raqamni to'liq kiriting: +998 XX XXX XX XX",pw:pwOk(pw)?'':'Kamida 8 belgi, harf va raqam bo\'lsin',pw2:pw&&pw===f.elements.pw2.value?'':'Parollar mos emas',ok:f.elements.ok.checked?'':'Davom etish uchun shartlarga rozilik bering'};
+  let first=null;for(const k in er){fe(f,k,er[k]);if(er[k]&&!first)first=k}
+  if(first){f.elements[first].focus();return}
+  const b=$('#up-b');busy(b,true,'Yaratilmoqda…');
+  const plan=has(PLANS,f.elements.plan.value)?f.elements.plan.value:'start',s=newSalt();
+  users[em]={nm:v('nm').slice(0,60),co:v('co').slice(0,80),stir:v('stir'),ph:phn,plan,salt:s,hash:await derive(pw,s),at:today()};
+  saveUsers();busy(b,false,'Hisob yaratish');startSess(em,false);f.reset();ph.value='+998 ';strength('');location.hash='panel';
+});
+
+/* ---------- panel ---------- */
+let cur=null,inv=[],filt='all',q='',undo=null,tt=0;
+const LBL={paid:"To'langan",wait:'Kutilmoqda',late:'Kechikkan'};
+const COL={paid:'#16a34a',wait:'#e8a200',late:'#dc2626'};
+const key=()=>'hs-inv:'+cur;
+const seed=()=>[["Navro'z Market",4200000,-12,'paid'],["Bek Logistics",2750000,6,'wait'],["Samo Studio",1100000,-4,'wait'],["Oqsaroy Print",3600000,-20,'paid'],["Ipak Yo'li Café",980000,12,'wait'],["Tong Agro",5400000,-2,'paid']].map(([c,s,o,st],i)=>({n:1001+i,c,s,d:plus(o),st}));
+// Saqlangan ma'lumot har doim tekshiriladi: buzilgan yoki soxta yozuvlar tashlab yuboriladi
+function load(){let a=LS.get(key(),null);if(!Array.isArray(a)){a=seed();LS.set(key(),a)}inv=a.filter(x=>isObj(x)&&Number.isInteger(x.n)&&typeof x.c==='string'&&Number.isFinite(x.s)&&typeof x.d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.d)&&(x.st==='paid'||x.st==='wait')).map(x=>({n:x.n,c:x.c.slice(0,80),s:Math.min(Math.max(0,x.s),1e12),d:x.d,st:x.st}))}
+const save=()=>LS.set(key(),inv);
+const stat=x=>x.st==='paid'?'paid':x.d<today()?'late':'wait';
+function renderApp(){
+  cur=sess();if(!cur){location.hash='kirish';return}
+  const u=users[cur];load();
+  $('#a-hi').textContent='Xush kelibsiz, '+String(u.nm).split(' ')[0];
+  {const d=new Date(),M=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'],W=['yakshanba','dushanba','seshanba','chorshanba','payshanba','juma','shanba'];$('#a-date').textContent=`${d.getDate()}-${M[d.getMonth()]}, ${d.getFullYear()}, ${W[d.getDay()]}`}
+  $('#a-user').textContent=u.nm;$('#a-co').textContent=u.co;$('#a-av').textContent=(String(u.nm).trim()[0]||'?').toUpperCase();
+  $('#p-co').textContent=u.co;$('#p-stir').textContent=u.stir;$('#p-nm').textContent=u.nm;$('#p-em').textContent=cur;$('#p-ph').textContent=fmtPh(String(u.ph));$('#p-plan').textContent=PLANS[u.plan]||PLANS.start;
+  draw();
+}
+function draw(){
+  const t={paid:0,wait:0,late:0};for(const x of inv)t[stat(x)]+=x.s;
+  const all=t.paid+t.wait+t.late;
+  $('#k-paid').textContent=money(t.paid);$('#k-wait').textContent=money(t.wait);$('#k-late').textContent=money(t.late);$('#k-n').textContent=String(inv.length);
+  $('#k-bar').replaceChildren(...Object.keys(t).map(k=>h('i',{class:k,style:`width:${all?(t[k]/all*100).toFixed(2):0}%`})));
+  $('#k-leg').replaceChildren(...Object.keys(t).map(k=>h('span',null,h('i',{style:`background:${COL[k]}`}),`${LBL[k]} · ${all?Math.round(t[k]/all*100):0}%`)));
+  const by={};for(const x of inv)by[x.c]=(by[x.c]||0)+x.s;
+  const top=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,4),mx=top[0]?top[0][1]:1;
+  $('#k-top').replaceChildren(...(top.length?top.map(([c,s])=>h('div',null,h('p',null,h('span',null,c),h('b',null,money(s))),h('s',null,h('i',{style:`width:${(s/mx*100).toFixed(1)}%`})))):[h('p',{class:'empty'},"Hali ma'lumot yo'q")]));
+  $('#fl').replaceChildren(...[['all','Hammasi'],['paid',LBL.paid],['wait',LBL.wait],['late',LBL.late]].map(([k,l])=>h('button',{type:'button','aria-pressed':String(filt===k),onclick:()=>{filt=k;draw()}},l)));
+  const ql=q.toLowerCase();
+  const rows=inv.filter(x=>(filt==='all'||stat(x)===filt)&&x.c.toLowerCase().includes(ql)).sort((a,b)=>b.n-a.n);
+  $('#tb').replaceChildren(...(rows.length?rows.map(x=>{const s=stat(x);return h('tr',null,h('td',{class:'num'},'#'+x.n),h('td',null,x.c),h('td',{class:'num'},money(x.s)),h('td',{class:'num'},dmy(x.d)),h('td',null,h('span',{class:'pill '+s},LBL[s])),h('td',null,h('span',{class:'act'},s!=='paid'?h('button',{type:'button',class:'mini p',onclick:()=>{x.st='paid';save();draw()}},"To'landi"):null,h('button',{type:'button',class:'mini',onclick:()=>del(x.n)},"O'chirish"))))}):[h('tr',null,h('td',{colspan:'6',class:'empty'},'Faktura topilmadi'))]));
+}
+function del(n){const i=inv.findIndex(x=>x.n===n);if(i<0)return;undo={x:inv[i],i};inv.splice(i,1);save();draw();toast('Faktura #'+n+" o'chirildi")}
+function toast(m){$('#t-m').textContent=m;$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>{$('#toast').hidden=true;undo=null},6000)}
+$('#t-u').addEventListener('click',()=>{if(undo){inv.splice(undo.i,0,undo.x);undo=null;save();draw()}$('#toast').hidden=true});
+$('#q').addEventListener('input',e=>{q=e.target.value.slice(0,80);draw()});
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>{$$('[data-go]').forEach(x=>x.classList.toggle('on',x===b));document.getElementById(b.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));
+$('#out').addEventListener('click',()=>{endSess();cur=null;inv=[];location.hash='kirish'});
+const dlg=$('#dlg'),fn=$('#f-new');
+$('#new').addEventListener('click',()=>{fn.reset();['c','s','d'].forEach(k=>fe(fn,k,''));fn.elements.d.value=plus(10);dlg.showModal();fn.elements.c.focus()});
+$('#n-x').addEventListener('click',()=>dlg.close());
+fn.elements.s.addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,12);e.target.value=d?fmt(+d):''});
+fn.addEventListener('submit',e=>{
+  e.preventDefault();if(!sess()){dlg.close();location.hash='kirish';return}
+  const c=fn.elements.c.value.trim(),s=+fn.elements.s.value.replace(/\D/g,''),d=fn.elements.d.value,st=fn.elements.st.value==='paid'?'paid':'wait';
+  const er={c:c.length<2?'Mijoz nomini kiriting':'',s:s>=1000&&s<=1e12?'':"Summa kamida 1 000 so'm",d:/^\d{4}-\d{2}-\d{2}$/.test(d)?'':'Sanani tanlang'};
+  let bad=false;for(const k in er){fe(fn,k,er[k]);if(er[k])bad=true}if(bad)return;
+  const n=inv.reduce((m,x)=>Math.max(m,x.n),1000)+1;inv.push({n,c:c.slice(0,80),s,d,st});save();filt='all';draw();dlg.close();toast('Faktura #'+n+' yaratildi');undo=null;$('#t-u').hidden=true;setTimeout(()=>{$('#t-u').hidden=false},6000);
+});
+// Boshqa tabda chiqilsa, bu yerda ham sessiya yopiladi
+window.addEventListener('storage',e=>{if(e.key==='hs-sess'&&location.hash==='#panel'&&!sess())location.hash='kirish'});
+setInterval(()=>{if(location.hash==='#panel'&&!sess())location.hash='kirish'},30000);
+
+route();
+}
+</script>
+</body>
+</html>

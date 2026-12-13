@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Sanjar portfoliosi</title>
+<meta name="claude:search" content="Frontend dasturchi Sanjarning portfolio sayti: tayyor loyihalar (SaaS boshqaruv paneli va onlayn do'kon) havolalari, har birida nima borligi, xizmatlar, ish jarayoni, texnologiyalar va aloqa. Oq va qora, yalpiz rangli maydon, katta tipografiya va brauzer maketlari. Developer portfolio, rezyume sayti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#09090b);--ink:light-dark(#0a0a0b,#f4f4f5);--mute:light-dark(#52525b,#a1a1aa);--line:light-dark(#e4e4e7,#27272a);--soft:light-dark(#f4f4f5,#131316);--mint:#b8f5d0;--mintD:light-dark(#0f7a45,#b8f5d0);--card:light-dark(#fff,#111114)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;line-height:1.05;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(40px,6.2vw,72px);font-weight:700}
+h2{font-size:clamp(32px,4.2vw,50px);font-weight:700}
+h3{font-size:clamp(24px,2.6vw,32px);font-weight:700}
+p{margin:0}a{color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #16a34a;outline-offset:3px}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1200px;margin:auto}
+.lead{color:var(--mute);font-size:18px;max-width:600px;margin-top:14px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:999px;font:600 16px Inter;text-decoration:none;border:2px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;white-space:nowrap}
+.btn:hover{opacity:.88}
+.btn.o{background:transparent;color:var(--ink)}
+.btn.off{border-style:dashed;background:transparent;color:var(--mute);border-color:var(--line);cursor:default}
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding:12px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:26px}
+.logo{font:700 22px "Space Grotesk";text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.logo i{width:14px;height:14px;border-radius:4px;background:var(--mint);box-shadow:inset 0 0 0 2px var(--ink)}
+nav .l{text-decoration:none;font-weight:500;color:var(--mute);padding:10px 0}nav .l:hover{color:var(--ink)}
+nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);border-bottom:1px solid var(--line)}
+.hero .txt{padding:clamp(48px,7vw,104px) max(5vw,16px);display:flex;flex-direction:column;justify-content:center;gap:26px;max-width:700px;margin-left:auto;width:100%}
+.hero .txt p{font-size:19px;color:var(--mute);max-width:540px}
+.badge{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;padding:6px 14px 6px 10px;border:1px solid var(--line);border-radius:99px;align-self:flex-start}
+.badge i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.kinds{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--mute);font-size:15px;padding-top:10px;border-top:1px solid var(--line)}
+.kinds span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:2px;background:var(--ink);margin-right:8px;vertical-align:2px}
+.art{background:var(--mint);position:relative;overflow:hidden;min-height:520px}
+.art .w1,.art .w2{position:absolute;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.35);border:2px solid #0a0a0b}
+.art .w1{width:78%;left:8%;top:12%}
+.art .w2{width:62%;right:-4%;bottom:8%}
+.bb{height:26px;background:#0a0a0b;display:flex;align-items:center;gap:6px;padding:0 10px}
+.bb i{width:8px;height:8px;border-radius:50%;background:#ff5f57}.bb i+i{background:#febc2e}.bb i+i+i{background:#28c840}
+.bb span{margin-left:8px;font:500 10px Inter;color:#a1a1aa}
+/* mini mockups (hamma ranglar qat'iy, ikkala mavzuda bir xil) */
+.m-h{display:grid;grid-template-columns:22% minmax(0,1fr);aspect-ratio:16/10;background:#fff}
+.m-h .s{background:#f3f5fc;padding:8%;display:grid;align-content:start;gap:8px}
+.m-h .s b{height:9px;border-radius:4px;background:#d9def0}.m-h .s b:first-child{background:#1240e0}
+.m-h .c{padding:5%;display:grid;gap:6%;align-content:start}
+.m-h .k{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.m-h .k div{border:1px solid #e1e5f2;border-radius:6px;padding:7px;display:grid;gap:4px}
+.m-h .k em{height:5px;width:60%;background:#c9cfe3;border-radius:3px}.m-h .k strong{height:10px;width:80%;background:#0b0d14;border-radius:3px}
+.m-h .bars{display:flex;align-items:end;gap:5px;height:70px;border:1px solid #e1e5f2;border-radius:6px;padding:8px}
+.m-h .bars i{flex:1;background:#1240e0;border-radius:2px;opacity:.35}.m-h .bars i:last-child{opacity:1}
+.m-h .t{display:grid;gap:5px}.m-h .t div{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eef1f8;padding-bottom:5px}
+.m-h .t span{height:6px;width:40%;background:#c9cfe3;border-radius:3px}.m-h .t u{width:34px;height:10px;border-radius:9px;background:#dcf5e7}.m-h .t div:nth-child(2) u{background:#fff1cc}.m-h .t div:nth-child(3) u{background:#fde4e1}
+.m-s{aspect-ratio:16/11;background:#fff;display:grid;grid-template-rows:auto 1fr}
+.m-s .hd{background:#17307a;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:6% 6% 0;gap:6px}
+.m-s .hd div{display:grid;gap:5px;padding-bottom:12%}
+.m-s .hd b{height:9px;background:#fff;border-radius:3px}.m-s .hd b+b{width:70%}.m-s .hd em{width:40%;height:12px;border-radius:9px;background:#e0a526;margin-top:4px}
+.m-s .hd svg{width:100%;align-self:end}
+.m-s .g{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6%}
+.m-s .g div{background:#f2f6fb;border-radius:6px;aspect-ratio:1;display:grid;place-items:center}.m-s .g svg{width:70%}
+/* loyihalar */
+.proj{display:grid;gap:28px}
+.pc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);border:1px solid var(--line);border-radius:28px;overflow:hidden;background:var(--card)}
+.pc:nth-child(even){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.pc:nth-child(even) .shot{order:2}
+.shot{padding:clamp(24px,4vw,52px);display:grid;place-items:center}
+.shot .win{width:100%;border-radius:12px;overflow:hidden;border:2px solid #0a0a0b;box-shadow:0 30px 50px -24px rgba(0,0,0,.45);background:#fff}
+.sh-h{background:#1240e0}.sh-s{background:#e7eef8}
+.info{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:16px}
+.type{font-size:14px;font-weight:600;color:var(--mintD);display:flex;gap:10px;align-items:center}
+.type::before{content:"";width:22px;height:2px;background:currentColor}
+.info>p{color:var(--mute);font-size:17px}
+.feat{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 18px;font-size:15px}
+.feat li{display:flex;gap:10px}.feat li::before{content:"";flex:none;width:16px;height:16px;margin-top:3px;border-radius:5px;background:var(--mint);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.stack{display:flex;gap:8px;flex-wrap:wrap}
+.stack span{font-size:13px;font-weight:500;padding:4px 12px;border-radius:99px;background:var(--soft)}
+.cred{border:1.5px dashed var(--line);border-radius:14px;padding:12px 14px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;font-size:14px}
+.cred code{font:600 14px ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.cp{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 14px Inter;cursor:pointer}
+.info .row{margin-top:auto;padding-top:6px}
+.extra{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin-top:28px}
+.extra article{border:1px solid var(--line);border-radius:22px;padding:26px;display:grid;gap:12px;background:var(--card)}
+.extra p{color:var(--mute)}
+/* xizmatlar */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));border-top:1px solid var(--line)}
+.svc div{padding:28px 24px 28px 0;display:grid;gap:10px;align-content:start;border-bottom:1px solid var(--line)}
+.svc b{font:700 21px "Space Grotesk"}
+.svc p{color:var(--mute)}
+.svc small{font-weight:600;color:var(--mintD);font-size:14px}
+/* jarayon */
+.dark{background:#0a0a0b;color:#f4f4f5}.dark .lead{color:#a1a1aa}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:2px;margin-top:44px;background:#27272a;border:2px solid #27272a;border-radius:22px;overflow:hidden}
+.steps div{background:#0a0a0b;padding:28px;display:grid;gap:10px;align-content:start}
+.steps em{font-style:normal;width:40px;height:40px;border-radius:12px;background:var(--mint);color:#0a0a0b;display:grid;place-items:center;font:700 18px "Space Grotesk"}
+.steps b{font:600 20px "Space Grotesk"}.steps p{color:#a1a1aa}
+/* sifat */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,88px)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chips span{padding:10px 18px;border:1.5px solid var(--line);border-radius:99px;font-weight:500}
+.q{display:grid;gap:0}
+.q>div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.q>div:first-child{border-top:1px solid var(--line)}
+.q svg{width:44px;height:44px;padding:10px;border-radius:12px;background:var(--mint);color:#0a0a0b}
+.q p{color:var(--mute);margin-top:4px}
+/* aloqa */
+.contact{background:var(--mint);color:#0a0a0b}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end}
+.contact p{font-size:19px;margin-top:16px;max-width:520px}
+.links{display:grid;gap:10px}
+.links a{display:flex;justify-content:space-between;align-items:center;gap:14px;min-height:64px;padding:0 22px;border-radius:16px;background:#0a0a0b;color:#fff;text-decoration:none;font-weight:600}
+.links a span{color:#a1a1aa;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.links a:hover{background:#27272a}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:960px){.hero,.pc,.pc:nth-child(even),.two,.contact .wrap{grid-template-columns:minmax(0,1fr)}.pc:nth-child(even) .shot{order:0}.art{min-height:420px}.hero .txt{max-width:none}}
+@media(max-width:720px){nav .l{display:none}.feat{grid-template-columns:minmax(0,1fr)}.art{min-height:340px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="logo" href="#"><i></i><span id="n-logo">Sanjar</span></a><a class="l" href="#loyihalar">Loyihalar</a><a class="l" href="#xizmatlar">Xizmatlar</a><a class="l" href="#jarayon">Jarayon</a><a class="l" href="#aloqa" data-c>Aloqa</a><a class="btn" href="#loyihalar">Ishlarimni ko'rish</a></div></nav>
+
+<header class="hero">
+  <div class="txt">
+    <span class="badge"><i></i>Yangi buyurtmalar qabul qilinmoqda</span>
+    <h1 id="h-title">Sanjar. Biznesingiz uchun zamonaviy saytlar va veb-ilovalar</h1>
+    <p>Frontend dasturchiman. Landing sahifalar, onlayn do'konlar va kirish tizimiga ega boshqaruv panellarini noldan, toza va xavfsiz kod bilan quraman.</p>
+    <div class="row"><a class="btn" href="#loyihalar">Loyihalarni ko'rish</a><a class="btn o" href="#aloqa" data-c>Bog'lanish</a></div>
+    <div class="kinds"><span>Landing sahifalar</span><span>Onlayn do'konlar</span><span>SaaS panellar</span></div>
+  </div>
+  <div class="art" aria-hidden="true">
+    <div class="w1"><div class="bb"><i></i><i></i><i></i><span>hisobchi · panel</span></div>
+      <div class="m-h"><div class="s"><b></b><b></b><b></b><b></b></div><div class="c"><div class="k"><div><em></em><strong></strong></div><div><em></em><strong></strong></div><div><em></em><strong></strong></div></div><div class="bars"><i style="height:40%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:62%"></i><i style="height:80%"></i><i style="height:92%"></i></div><div class="t"><div><span></span><u></u></div><div><span></span><u></u></div><div><span></span><u></u></div></div></div></div>
+    </div>
+    <div class="w2"><div class="bb"><i></i><i></i><i></i><span>lojuvard · do'kon</span></div><div class="m-s" data-shop></div></div>
+  </div>
+</header>
+
+<section class="band" id="loyihalar"><div class="wrap">
+  <div class="head"><div><h2>Tanlangan loyihalar</h2><p class="lead">Har bir loyiha to'liq ishlaydi: ro'yxatdan o'tish, kirish va foydalanuvchi kabineti bilan. Havolani bosib o'zingiz sinab ko'ring.</p></div></div>
+  <div class="proj">
+    <article class="pc">
+      <div class="shot sh-h"><div class="win"><div class="bb"><i></i><i></i><i></i><span>hisobchi · panel</span></div>
+        <div class="m-h"><div class="s"><b></b><b></b><b></b><b></b></div><div class="c"><div class="k"><div><em></em><strong></strong></div><div><em></em><strong></strong></div><div><em></em><strong></strong></div></div><div class="bars"><i style="height:35%"></i><i style="height:50%"></i><i style="height:44%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:78%"></i><i style="height:90%"></i></div><div class="t"><div><span></span><u></u></div><div><span></span><u></u></div><div><span></span><u></u></div></div></div></div></div></div>
+      <div class="info">
+        <span class="type">SaaS · Moliya</span>
+        <h3>Hisobchi: hisob-faktura xizmati</h3>
+        <p>Kichik biznes uchun to'liq mahsulot sayti va kirgandan keyin ishlaydigan boshqaruv paneli. Foydalanuvchi kompaniyasini ro'yxatdan o'tkazadi, fakturalar yaratadi va to'lovlarni kuzatadi.</p>
+        <ul class="feat"><li>Landing, narxlar, FAQ</li><li>Ro'yxatdan o'tish (STIR, telefon)</li><li>Kirish, "eslab qol", bloklash</li><li>Shaxsiy boshqaruv paneli</li><li>Faktura yaratish va qidiruv</li><li>Qorong'i rejim, mobil</li></ul>
+        <div class="stack"><span>HTML</span><span>CSS Grid</span><span>JavaScript</span><span>Web Crypto</span></div>
+        <div class="cred"><span>Demo kirish: <code>demo@hisobchi.uz</code> / <code>Demo2026!</code></span><button class="cp" type="button" data-copy="demo@hisobchi.uz">Emailni nusxalash</button></div>
+        <div class="row" data-link="hisobchi"></div>
+      </div>
+    </article>
+    <article class="pc">
+      <div class="shot sh-s"><div class="win"><div class="bb"><i></i><i></i><i></i><span>lojuvard · do'kon</span></div><div class="m-s" data-shop></div></div></div>
+      <div class="info">
+        <span class="type">E-commerce · Hunarmandchilik</span>
+        <h3>Lojuvard: kulolchilik do'koni</h3>
+        <p>Qo'lda yasalgan sopol idishlar uchun onlayn do'kon. Xaridor katalogdan tanlaydi, savatga qo'shadi, ro'yxatdan o'tadi va buyurtma beradi. Buyurtmalar tarixi kabinetda saqlanadi.</p>
+        <ul class="feat"><li>Katalog, filtr, qidiruv</li><li>Savat va bepul yetkazish chegarasi</li><li>Telefon orqali ro'yxatdan o'tish</li><li>Buyurtma rasmiylashtirish</li><li>Kabinet va buyurtmalar tarixi</li><li>Barcha rasmlar SVG'da chizilgan</li></ul>
+        <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>SVG</span></div>
+        <div class="cred"><span>Demo kirish: <code>+998 90 555 12 34</code> / <code>Lojuvard1</code></span><button class="cp" type="button" data-copy="+998905551234">Raqamni nusxalash</button></div>
+        <div class="row" data-link="lojuvard"></div>
+      </div>
+    </article>
+  </div>
+  <div class="extra" id="extra"></div>
+</div></section>
+
+<section class="band" id="xizmatlar" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>Nima qila olaman</h2></div>
+  <div class="svc">
+    <div><small>Tez natija</small><b>Landing sahifa</b><p>Mahsulot yoki xizmat uchun bir sahifali sayt: taklif, narxlar, ariza formasi.</p></div>
+    <div><small>Savdo uchun</small><b>Onlayn do'kon</b><p>Katalog, savat, buyurtma va xaridor kabineti bilan internet-magazin.</p></div>
+    <div><small>Ichki tizim</small><b>Boshqaruv paneli</b><p>Kirish tizimi, foydalanuvchi rollari, jadvallar va hisobotlar.</p></div>
+    <div><small>Mavjud sayt</small><b>Qayta dizayn</b><p>Eski saytni zamonaviy, tez va telefonda qulay ko'rinishga keltirish.</p></div>
+  </div>
+</div></section>
+
+<section class="band dark" id="jarayon"><div class="wrap">
+  <h2>Qanday ishlaymiz</h2>
+  <p class="lead">Har bir bosqichda natijani ko'rib borasiz, kutilmagan narsa bo'lmaydi.</p>
+  <div class="steps">
+    <div><em>1</em><b>Suhbat</b><p>Maqsad, auditoriya va kerakli sahifalarni aniqlaymiz.</p></div>
+    <div><em>2</em><b>Dizayn</b><p>Asosiy sahifalar maketini kelishib olamiz.</p></div>
+    <div><em>3</em><b>Ishlab chiqish</b><p>Kod yoziladi, har bosqichda havola orqali ko'rsatiladi.</p></div>
+    <div><em>4</em><b>Ishga tushirish</b><p>Domen, hosting va topshirishdan keyingi qo'llab-quvvatlash.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap two">
+  <div><h2>Texnologiyalar</h2><p class="lead">Loyihaga qarab eng mos vositani tanlayman.</p>
+    <div class="chips"><span>HTML5</span><span>CSS3 / Grid</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Tailwind</span><span>Node.js</span><span>Git</span><span>Figma</span></div></div>
+  <div class="q">
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><div><b>Xavfsiz kod</b><p>Kiritilgan ma'lumot tekshiriladi, parollar xeshlanadi, XSS'ga yo'l qo'yilmaydi.</p></div></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><div><b>Har qanday ekranda</b><p>Telefon, planshet va kompyuterda birdek qulay.</p></div></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><div><b>Tezkorlik</b><p>Ortiqcha kutubxonalarsiz, sahifalar tez yuklanadi.</p></div></div>
+    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><div><b>Muddatga rioya</b><p>Kelishilgan bosqichlar va aniq topshirish sanasi.</p></div></div>
+  </div>
+</div></section>
+
+<section class="band contact" id="aloqa"><div class="wrap">
+  <div><h2>Loyihangiz bormi? Keling, gaplashamiz</h2><p>Qisqacha yozing: qanday sayt kerak va qachongacha. Imkon qadar tez javob beraman.</p></div>
+  <div class="links" id="links"></div>
+</div></section>
+
+<footer><div class="wrap"><span id="f-c"></span><span>Toza kod, xavfsiz va zamonaviy dizayn.</span></div></footer>
+
+<script>
+{
+/* =====================================================================
+   SOZLAMALAR: faqat shu blokni o'zgartiring.
+   Mijozlar bu qiymatlarni sahifadan o'zgartira olmaydi: ular faqat
+   shu fayl ichida turadi. Bo'sh qoldirilgan maydon sahifada ko'rinmaydi.
+   Havolalar faqat https:// bilan boshlansa qabul qilinadi.
+   ===================================================================== */
+const SOZLAMA = {
+  ism: "Sanjar",
+  aloqa: {
+    telegram: "",   // masalan: "sanjar_dev"  (@ belgisisiz)
+    email: "",      // masalan: "sanjar@gmail.com"
+    telefon: "",    // masalan: "+998 90 123 45 67"
+    github: "",     // masalan: "https://github.com/sanjar"
+    linkedin: ""    // masalan: "https://www.linkedin.com/in/sanjar"
+  },
+  // Har bir loyiha uchun havola joyi:
+  havolalar: {
+    hisobchi: "https://sanjar1213.github.io/hisobchi/",
+    lojuvard: "https://sanjar1213.github.io/lojuvard/"
+  },
+  // Keyinchalik qo'shiladigan loyihalar (ixtiyoriy):
+  // { nom: "Kafe sayti", tavsif: "Menyu va bron qilish", turi: "Landing", havola: "https://..." }
+  qoshimcha: []
+};
+/* ===================================================================== */
+
+const $=id=>document.getElementById(id);
+const h=(t,p,...c)=>{const e=document.createElement(t);for(const k in p||{}){const v=p[k];if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);else e.setAttribute(k,String(v))}for(const x of c.flat())if(x!=null&&x!==false)e.append(x instanceof Node?x:String(x));return e};
+// Faqat https havolalarga ruxsat (javascript:, data: va boshqalar rad etiladi)
+const safeUrl=u=>{if(typeof u!=='string'||!u.trim())return null;try{const x=new URL(u.trim());return x.protocol==='https:'&&!x.username&&!x.password?x.href:null}catch(e){return null}};
+const ext=(href,...c)=>h('a',{href,target:'_blank',rel:'noopener noreferrer'},...c);
+const str=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
+
+const ism=str(SOZLAMA.ism,40)||'Sanjar';
+$('n-logo').textContent=ism;$('h-title').textContent=ism+'. Biznesingiz uchun zamonaviy saytlar va veb-ilovalar';
+$('f-c').textContent='© '+new Date().getFullYear()+' '+ism;
+
+/* do'kon mini maketi (statik SVG) */
+const bowl=(a,b)=>`<svg viewBox="0 0 100 100"><path d="M10 40 Q12 80 50 83 Q88 80 90 40Z" fill="${a}"/><ellipse cx="50" cy="40" rx="40" ry="10" fill="#fff"/><ellipse cx="50" cy="41" rx="35" ry="7" fill="${b}"/></svg>`;
+const plate=(a,b)=>`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="${a}"/><circle cx="50" cy="50" r="34" fill="#fff"/><circle cx="50" cy="50" r="30" fill="${a}"/><circle cx="50" cy="50" r="16" fill="${b}"/><circle cx="50" cy="50" r="5" fill="#fff"/></svg>`;
+const shop=`<div class="hd"><div><b></b><b></b><em></em></div>${plate('#f4f7fb','#1fb5b0')}</div><div class="g"><div>${bowl('#1fb5b0','#17307a')}</div><div>${plate('#17307a','#1fb5b0')}</div><div>${bowl('#e0a526','#17307a')}</div></div>`;
+document.querySelectorAll('[data-shop]').forEach(e=>{e.innerHTML=shop});
+
+/* loyiha havolalari */
+document.querySelectorAll('[data-link]').forEach(box=>{
+  const u=safeUrl(SOZLAMA.havolalar&&SOZLAMA.havolalar[box.dataset.link]);
+  box.replaceChildren(u?ext(u,'Saytni ochish ↗'):h('span',{class:'btn off','aria-disabled':'true'},'Havola tez orada'));
+  const a=box.querySelector('a');if(a)a.className='btn';
+});
+
+/* qo'shimcha loyihalar */
+const ex=Array.isArray(SOZLAMA.qoshimcha)?SOZLAMA.qoshimcha.slice(0,12):[];
+$('extra').replaceChildren(...ex.filter(p=>p&&str(p.nom,80)).map(p=>{const u=safeUrl(p.havola);return h('article',null,h('span',{class:'type'},str(p.turi,40)||'Loyiha'),h('h3',null,str(p.nom,80)),str(p.tavsif,240)?h('p',null,str(p.tavsif,240)):null,h('div',{class:'row'},u?Object.assign(ext(u,'Saytni ochish ↗'),{className:'btn'}):h('span',{class:'btn off'},'Havola tez orada')))}));
+
+/* aloqa */
+const A=SOZLAMA.aloqa||{},L=[];
+const tg=str(A.telegram,40).replace(/^@/,'');if(/^[A-Za-z][A-Za-z0-9_]{4,31}$/.test(tg))L.push(ext('https://t.me/'+tg,'Telegram',h('span',null,'@'+tg)));
+const em=str(A.email,120);if(/^[^\s@<>"'`]{1,64}@[^\s@<>"'`]{1,60}\.[a-z]{2,24}$/i.test(em))L.push(h('a',{href:'mailto:'+em},'Email',h('span',null,em)));
+const tel=str(A.telefon,24);if(/^\+?[\d\s()-]{9,20}$/.test(tel))L.push(h('a',{href:'tel:'+tel.replace(/[^\d+]/g,'')},'Telefon',h('span',null,tel)));
+const gh=safeUrl(A.github);if(gh&&/^https:\/\/(www\.)?github\.com\//.test(gh))L.push(ext(gh,'GitHub',h('span',null,gh.replace(/^https:\/\/(www\.)?/,''))));
+const li=safeUrl(A.linkedin);if(li&&/^https:\/\/([a-z]{2,3}\.)?linkedin\.com\//.test(li))L.push(ext(li,'LinkedIn',h('span',null,li.replace(/^https:\/\/(www\.)?/,''))));
+if(L.length)$('links').replaceChildren(...L);
+else{$('aloqa').hidden=true;document.querySelectorAll('[data-c]').forEach(a=>a.hidden=true)}
+
+/* nusxalash */
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Nusxalandi ✓'}catch(e){b.textContent='Nusxalab bo\'lmadi'}setTimeout(()=>{b.textContent=t},1800)}));
+}
+</script>
+</body>
+</html>
