@@ -1,0 +1,2 @@
+{ "name": "kka-ep01", "private": true, "type": "commonjs",
+  "dependencies": { "three": "0.170.0", "@fontsource/russo-one": "5.1.0", "@fontsource/nunito": "5.1.0" } }
