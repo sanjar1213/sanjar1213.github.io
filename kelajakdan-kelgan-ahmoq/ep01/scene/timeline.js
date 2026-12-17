@@ -48,23 +48,37 @@ const blinkAt = (t, seed) => { // deterministic periodic blinks
   return ph < 0.14 ? Math.sin(ph / 0.14 * Math.PI) : 0;
 };
 
-// ── lip sync from voice envelopes ──
-let ENV = null;
-export function setEnvelopes(e) { ENV = e; }
-function voiceLevel(t, who) {
+// ── lip sync from voice envelopes + story/real time warp ──
+// Animation is authored in "story time" (cue t values). Real voice clips are longer/shorter, so
+// audio/env.json carries a piecewise-linear warp [[story, real], ...]; renderAt(real) -> story.
+let ENV = null, WARP = [[0, 0], [120, 120]], REAL = 0;
+export function setEnvelopes(e) { ENV = e; if (e && e._warp) WARP = e._warp; }
+function mapPW(x, a, b) {
+  for (let i = 1; i < WARP.length; i++) {
+    const p = WARP[i - 1], q = WARP[i];
+    if (x <= q[a] || i === WARP.length - 1) return p[b] + (q[b] - p[b]) * (x - p[a]) / ((q[a] - p[a]) || 1);
+  }
+  return x;
+}
+export const toStory = (r) => mapPW(r, 1, 0);
+export const toReal = (s) => mapPW(s, 0, 1);
+const realStart = (c) => (ENV && ENV[c.id]) ? ENV[c.id].start : c.t;
+const realDur = (c) => (ENV && ENV[c.id]) ? ENV[c.id].dur : (c.est || 2.5);
+function voiceLevel(_t, who) { // uses the real clock so mouths match the audio exactly
   let v = 0;
   for (const c of CUES) {
     if (c.who !== who) continue;
-    const d = t - c.t; if (d < 0) continue;
+    const d = REAL - realStart(c); if (d < 0) continue;
     const env = ENV && ENV[c.id];
     if (env) { const i = Math.floor(d * env.fps); if (i < env.v.length) v = Math.max(v, env.v[i]); }
     else if (d < (c.est || 2.5)) v = Math.max(v, 0.35 + 0.35 * Math.abs(Math.sin(d * 13)) * (0.5 + 0.5 * Math.sin(d * 5.1)));
   }
   return v;
 }
-const lineActive = (t, id, pad = 0) => { const c = CUES.find((x) => x.id === id); const d = (ENV && ENV[id]) ? ENV[id].dur : (c.est || 2.5); return t >= c.t - pad && t <= c.t + d + pad; };
-const cueT = (id) => CUES.find((x) => x.id === id).t;
-const cueEnd = (id) => { const c = CUES.find((x) => x.id === id); return c.t + ((ENV && ENV[id]) ? ENV[id].dur : (c.est || 2.5)); };
+const cue = (id) => CUES.find((x) => x.id === id);
+const cueT = (id) => toStory(realStart(cue(id)));
+const cueEnd = (id) => { const c = cue(id); return toStory(realStart(c) + realDur(c)); };
+const lineActive = (t, id, pad = 0) => t >= cueT(id) - pad && t <= cueEnd(id) + pad;
 
 // ── camera shots ──
 // each shot: [t0, t1, fn(lt, k) -> {p:[..], l:[..], fov, roll}]
@@ -84,18 +98,18 @@ const SHOTS = [
   [16.85, 21.0, (lt, k) => ({ p: lp([2.75, 1.35, 2.55], [2.5, 1.4, 2.3], smooth(k)), l: lp([0.95, 1.45, 0.8], [0.95, 1.5, 0.8], k), fov: 42 })],
   // S04 — the mysterious pod
   [21.0, 24.3, (lt, k) => ({ p: lp([-0.4, 1.3, 1.0], [-1.6, 1.15, -0.6], smoother(k)), l: [-3.05, 1.0, -2.1], fov: 38 })],
-  [24.3, 26.9, (lt, k) => ({ p: lp([0.25, 1.05, -0.6], [0.35, 1.02, -0.45], k), l: [1.5, 0.95, 0.62], fov: 34 })],
+  [24.3, 26.9, (lt, k) => ({ p: lp([0.0, 1.3, -0.8], [0.1, 1.27, -0.68], k), l: [1.45, 1.1, 0.6], fov: 40 })],
   [26.9, 28.0, (lt, k) => ({ p: [-0.6, 1.0, 1.6], l: [-2.9, 1.2, -2.0], fov: 42 })],
   // S05 — Bolt appears
-  [28.0, 31.0, (lt, k) => ({ p: lp([-1.7, 0.35, -0.2], [-1.9, 0.4, -0.5], k), l: lp([-3.0, 1.5, -2.1], [-2.6, 1.3, -1.6], smooth(invLerp(0.75, 1, k))), fov: 40 })],
-  [31.0, 34.0, (lt, k) => ({ p: lp([1.75, 1.25, 1.3], [1.6, 1.15, 1.15], smooth(k)), l: lp([-1.2, 0.75, -0.3], [-0.45, 0.72, 0.5], smooth(k)), fov: 36 })],
+  [28.0, 31.0, (lt, k) => ({ p: lp([-1.1, 0.5, 0.5], [-1.25, 0.55, 0.3], k), l: lp([-3.0, 1.55, -2.1], [-2.4, 1.2, -1.6], smooth(invLerp(0.75, 1, k))), fov: 44 })],
+  [31.0, 34.0, (lt, k) => ({ p: lp([2.3, 1.35, 2.5], [2.05, 1.28, 2.2], smooth(k)), l: lp([-1.3, 0.75, -0.6], [-0.4, 0.85, 0.5], smooth(k)), fov: 40 })],
   [34.0, 36.0, (lt, k) => ({ p: lp([-0.15, 1.45, 1.15], [0.0, 1.45, 1.05], k), l: [1.35, 1.5, 0.78], fov: 34 })],
   // S06 — scan
-  [36.0, 38.4, (lt, k) => ({ p: lp([0.55, 1.15, 3.6], [0.5, 1.1, 3.3], k), l: [0.5, 0.95, 0.65], fov: 42 })],
+  [36.0, 38.4, (lt, k) => ({ p: lp([3.05, 1.35, 3.15], [2.9, 1.3, 2.95], k), l: [0.5, 1.05, 0.65], fov: 48 })],
   [38.4, 41.3, (lt, k) => ({ p: lp([0.65, 1.0, 1.35], [0.55, 0.98, 1.25], k), l: [-0.35, 0.88, 0.55], fov: 34 })],
   [41.3, 43.6, (lt, k) => ({ p: lp([0.15, 1.6, 1.4], [0.3, 1.58, 1.3], k), l: [1.35, 1.55, 0.78], fov: 30 })],
   // S07 — future mission hologram
-  [43.6, 47.4, (lt, k) => ({ p: lp([0.5, 1.0, 2.7], [0.45, 1.05, 2.3], smooth(k)), l: [0.15, 1.05, 0.6], fov: 40 })],
+  [43.6, 47.4, (lt, k) => ({ p: lp([0.3, 1.15, 3.4], [0.3, 1.15, 3.0], smooth(k)), l: [0.05, 1.15, 0.6], fov: 46 })],
   [47.4, 50.3, (lt, k) => ({ p: lp([0.0, 1.55, 1.35], [0.1, 1.55, 1.25], k), l: [1.35, 1.55, 0.78], fov: 32 })],
   // S08 — robot's confidence
   [50.3, 52.6, (lt, k) => ({ p: lp([0.2, 0.25, 1.4], [0.15, 0.28, 1.25], smooth(k)), l: [-0.35, 0.95, 0.55], fov: 42, roll: lerp(-4, -2, k) })],
@@ -103,33 +117,34 @@ const SHOTS = [
   [54.6, 57.2, (lt, k) => ({ p: lp([0.15, 1.6, 1.4], [0.3, 1.58, 1.3], k), l: [1.35, 1.55, 0.78], fov: 30 })],
   // S09 — the device
   [57.2, 60.8, (lt, k) => ({ p: lp([-1.1, 0.7, 2.4], [-0.9, 0.6, 2.2], k), l: lp([-0.2, 0.6, 0.8], [0.25, 0.55, 1.15], smooth(k)), fov: 42 })],
-  [60.8, 62.4, (lt, k) => ({ p: lp([0.15, 0.85, 1.75], [0.12, 0.82, 1.62], k), l: [0.1, 0.78, 1.15], fov: 30 })],
+  [60.8, 62.4, (lt, k) => ({ p: lp([0.95, 1.0, 2.05], [0.9, 0.98, 1.95], k), l: [0.14, 0.88, 1.15], fov: 40 })],
   [62.4, 64.4, (lt, k) => ({ p: lp([0.1, 1.55, 1.3], [0.2, 1.55, 1.25], k), l: [1.35, 1.5, 0.78], fov: 32 })],
   // S10 — the big discovery
-  [64.4, 68.2, (lt, k) => ({ p: lp([-0.5, 0.8, 2.1], [-0.35, 0.85, 1.85], smooth(k)), l: [0.12, 0.95, 1.05], fov: 36 })],
+  [64.4, 68.2, (lt, k) => ({ p: lp([0.9, 0.95, 2.05], [0.8, 0.95, 1.85], smooth(k)), l: [0.1, 0.92, 1.0], fov: 38 })],
   [68.2, 71.0, (lt, k) => ({ p: lp([0.2, 1.55, 1.6], [0.35, 1.55, 1.5], k), l: [1.35, 1.5, 0.78], fov: 32 })],
   // S11 — comedy action
-  [71.0, 74.6, (lt, k) => ({ p: lp([2.6, 1.6, 4.6], [2.4, 1.55, 4.3], k), l: [0.2, 0.7, 1.4], fov: 46 })],
+  [71.0, 74.6, (lt, k) => ({ p: lp([0.15, 5.4, 5.7], [0.15, 5.2, 5.4], k), l: [-0.15, 0.4, 1.5], fov: 58 })],
   [74.6, 76.8, (lt, k) => { const b = boltRunPos(74.6 + lt); return { p: [b[0] + 1.0, 0.75, b[2] + 1.6], l: [b[0], 0.75, b[2]], fov: 40 }; }],
   [76.8, 78.0, (lt, k) => ({ p: lp([2.1, 1.55, 1.9], [2.0, 1.55, 1.8], k), l: [1.35, 1.5, 0.78], fov: 34 })],
   // S12 — a strange signal
-  [78.0, 80.6, (lt, k) => ({ p: lp([2.15, 1.35, 1.75], [2.05, 1.3, 1.6], k), l: [1.4, 1.2, 0.7], fov: 34 })],
-  [80.6, 82.4, (lt, k) => ({ p: lp([2.3, 0.95, 0.25], [2.25, 0.92, 0.15], k), l: [1.75, 0.62, -0.25], fov: 32 })],
+  [78.0, 80.6, (lt, k) => ({ p: lp([1.95, 1.4, -0.65], [1.88, 1.38, -0.5], k), l: [1.35, 1.25, 0.8], fov: 42 })],
+  [80.6, 82.4, (lt, k) => ({ p: lp([2.3, 0.95, 0.25], [2.25, 0.92, 0.15], k), l: [1.7, 0.63, -0.13], fov: 34 })],
   [82.4, 85.0, (lt, k) => ({ p: lp([0.6, 0.9, 2.6], [0.4, 0.85, 2.5], k), l: [-0.2, 0.75, 1.3], fov: 38 })],
   // S13 — the countdown
-  [85.0, 86.6, (lt, k) => ({ p: lp([1.95, 0.85, 0.2], [1.9, 0.8, 0.05], k), l: [1.75, 0.62, -0.25], fov: 26 })],
+  [85.0, 86.6, (lt, k) => ({ p: lp([1.95, 0.88, 0.2], [1.9, 0.84, 0.08], k), l: [1.7, 0.64, -0.13], fov: 30 })],
   [86.6, 90.0, (lt, k) => ({ p: lp([1.7, 1.1, -1.2], [1.75, 1.15, -1.0], k), l: lp([1.25, 1.2, 1.0], [1.55, 1.25, 0.5], smooth(k)), fov: 40 })],
-  [90.0, 92.0, (lt, k) => ({ p: lp([1.6, 1.42, 1.25], [1.58, 1.4, 1.05], easeIn(k)), l: [1.55, 1.2, 0.4], fov: 30 })],
+  [90.0, 90.65, (lt, k) => ({ p: [2.9, 1.45, 1.1], l: [1.6, 1.35, 0.4], fov: 40 })],
+  [90.65, 92.0, (lt, k) => ({ p: lp([1.78, 1.88, 1.45], [1.74, 1.86, 1.3], easeIn(k)), l: [1.58, 1.58, 0.45], fov: 38 })],
   // S14 — the shock: blackout + portal, slow orbit
-  [92.0, 100.0, (lt, k) => { const a = lerp(-0.55, 0.45, smooth(k)), c = [1.2, 1.15, -0.2]; return { p: [c[0] + Math.sin(a) * 3.6, 1.35 + k * 0.2, c[2] + Math.cos(a) * 3.6], l: [c[0], 1.2, c[2]], fov: 44 }; }],
+  [92.0, 100.0, (lt, k) => { const a = lerp(-0.35, 0.35, smooth(k)), c = [0.95, 1.1, -0.35]; return { p: [c[0] + Math.sin(a) * 4.8, 1.4 + k * 0.2, c[2] + Math.cos(a) * 4.8], l: [c[0], 1.1, c[2]], fov: 50 }; }],
   // S15 — the unknown message
-  [100.0, 103.6, (lt, k) => ({ p: lp([1.62, 1.33, 0.72], [1.6, 1.32, 0.66], k), l: [1.55, 1.2, 0.48], fov: 30 })],
+  [100.0, 103.6, (lt, k) => ({ p: lp([1.5, 1.95, 0.6], [1.45, 1.88, 0.66], k), l: [1.31, 1.49, 0.86], fov: 38 })],
   [103.6, 107.6, (lt, k) => ({ p: lp([1.55, 1.62, 1.65], [1.55, 1.6, 1.4], smooth(k)), l: [1.55, 1.55, 0.4], fov: 30 })],
   [107.6, 112.0, (lt, k) => ({ p: lp([-0.4, 1.0, 2.5], [-0.2, 1.0, 2.3], k), l: [0.3, 0.9, 1.2], fov: 40 })],
   // S16 — cliffhanger
-  [112.0, 115.4, (lt, k) => ({ p: lp([1.55, 1.3, 2.6], [1.5, 1.35, 2.1], smoother(k)), l: [1.45, 1.4, -2.05], fov: 38 })],
-  [115.4, 117.5, (lt, k) => ({ p: lp([1.48, 1.58, -0.35], [1.48, 1.58, -0.18], k), l: [1.45, 1.57, 0.45], fov: 30 })],
-  [117.5, 120.0, (lt, k) => ({ p: lp([0.15, 1.05, 2.05], [0.18, 1.05, 1.95], k), l: [0.3, 1.03, 1.2], fov: 26 })],
+  [112.0, 115.4, (lt, k) => ({ p: lp([2.65, 1.38, 2.3], [2.5, 1.42, 2.0], smoother(k)), l: [0.85, 1.35, -2.05], fov: 44 })],
+  [115.4, 117.5, (lt, k) => ({ p: lp([1.62, 1.66, -0.55], [1.61, 1.66, -0.35], k), l: [1.58, 1.62, 0.46], fov: 34 })],
+  [117.5, 120.0, (lt, k) => ({ p: lp([0.18, 1.08, 2.0], [0.2, 1.07, 1.88], k), l: [0.26, 0.95, 1.0], fov: 28 })],
 ];
 
 // Bolt's panic loop in S11
@@ -181,10 +196,10 @@ export function makeTimeline(ctx) {
   fx.smoke.define({ t0: 15.42, t1: 15.9, rate: 110, origin: POD.clone().setY(0.5), spread: 1.4, vel: [2.4, 1.5, 2.4], grow: 2.4, life: 4.0, size: 1.5, color: 0x6e5a44, opacity: 0.8, seed: 13 });
   fx.smoke.define({ t0: 15.9, t1: 28, rate: 5, origin: POD.clone().setY(0.9), spread: 0.8, vel: [0.25, 0.7, 0.25], grow: 3, life: 4, size: 1.1, color: 0x6c6a69, opacity: 0.4, seed: 14 });
   fx.smoke.define({ t0: 22.0, t1: 27.0, rate: 9, origin: POD.clone().add(new THREE.Vector3(0.15, 0.75, 0.1)), spread: 0.3, vel: [0.3, 0.5, 0.3], grow: 3, life: 2.8, size: 0.7, color: 0x5fb0ff, opacity: 0.35, additive: true, seed: 15 });
-  fx.smoke.define({ t0: 27.0, t1: 27.6, rate: 90, origin: POD.clone().add(new THREE.Vector3(0.1, 0.8, 0.1)), spread: 0.9, vel: [1.6, 1.3, 1.6], grow: 4, life: 3.4, size: 1.6, color: 0x7cc4ff, opacity: 0.5, additive: true, seed: 16 });
-  fx.smoke.define({ t0: 27.6, t1: 33, rate: 14, origin: POD.clone().add(new THREE.Vector3(0.5, -0.4, 0.6)), spread: 2.2, vel: [0.4, 0.15, 0.4], grow: 3, life: 4.5, size: 1.5, color: 0x8fd0ff, opacity: 0.22, additive: true, seed: 17 });
+  fx.smoke.define({ t0: 27.0, t1: 27.6, rate: 60, origin: POD.clone().add(new THREE.Vector3(0.1, 0.8, 0.1)), spread: 0.7, vel: [1.2, 1.4, 1.2], grow: 3, life: 2.6, size: 1.0, color: 0x7cc4ff, opacity: 0.25, additive: true, seed: 16 });
+  fx.smoke.define({ t0: 27.6, t1: 33, rate: 14, origin: POD.clone().add(new THREE.Vector3(0.5, -0.4, 0.6)), spread: 1.2, vel: [0.3, 0.12, 0.3], grow: 2.5, life: 3.5, size: 0.8, color: 0x8fd0ff, opacity: 0.1, additive: true, seed: 17 });
   fx.smoke.define({ t0: 71.8, t1: 78, rate: 14, follow: 'boltFeet', spread: 0.15, vel: [0.3, 0.4, 0.3], grow: 2, life: 0.9, size: 0.45, color: 0xb59a7a, opacity: 0.6, seed: 18 });
-  fx.smoke.define({ t0: 93, t1: 120, rate: 10, origin: new THREE.Vector3(PORTAL[0], 0.2, PORTAL[2] + 0.4), spread: 1.6, vel: [0.3, 0.12, 0.3], grow: 3, life: 4, size: 1.6, color: 0x2a6cff, opacity: 0.22, additive: true, seed: 19 });
+  fx.smoke.define({ t0: 93, t1: 120, rate: 10, origin: new THREE.Vector3(PORTAL[0], 0.2, PORTAL[2] + 0.4), spread: 1.2, vel: [0.25, 0.1, 0.12], grow: 2.2, life: 4, size: 0.9, color: 0x2a6cff, opacity: 0.1, additive: true, seed: 19 });
 
   const tmpV = new THREE.Vector3(), tmpV2 = new THREE.Vector3();
   const camPos = new THREE.Vector3();
@@ -401,15 +416,15 @@ export function makeTimeline(ctx) {
         const bend = win(t, 58.9, 59.9, 0.3);
         p.ry = yawTo([0.05, 0, 0.95], ph); p.spX = 35 * bend; p.nkX = 20; p.shRx = lerp(10, 60, bend); p.elR = 20 * bend; p.knL = 40 * bend; p.knR = 40 * bend; p.lgLx = 25 * bend; p.lgRx = 25 * bend; p.bob = -0.06 * bend;
         if (t > 59.4) holdPhone = true;
-        if (t > 59.9) { const lift = smooth(invLerp(59.9, 60.4, t)); p.ry = lerp(p.ry, 160, lift); p.shRx = lerp(60, 75, lift); p.elR = 70 * lift; p.nkX = 15; p.spX = 35 * bend; p.eyeSquint = 0.4; }
+        if (t > 59.9) { const lift = smooth(invLerp(59.9, 60.4, t)); p.ry = lerp(p.ry, 70, lift); p.shRx = lerp(60, 75, lift); p.elR = 70 * lift; p.nkX = 15; p.spX = 35 * bend; p.eyeSquint = 0.4; }
       }
     }
     if (t >= 64.4 && t < 71.7) {
       holdPhone = true;
-      p.ry = 160; p.shRx = 90; p.elR = 50; p.red = smooth(invLerp(64.5, 65.0, t)); p.nkX = 5;
+      p.ry = 70; p.shRx = 90; p.elR = 50; p.red = smooth(invLerp(64.5, 65.0, t)); p.nkX = 5;
       p.antenna = Math.sin(t * 30) * 0.3 * p.red;
       if (t > 68.2) { p.shRx = 100; p.elR = 10; p.spX = -12; p.nkX = -10; } // holds it far away
-      if (t > 70.6) { const k = invLerp(70.6, 71.05, t); p.shRx = lerp(100, 160, k); p.elR = lerp(10, 0, k); p.ry = lerp(160, BOLT_TO_ALI + 30, smooth(k)); holdPhone = t < 70.95; }
+      if (t > 70.6) { const k = invLerp(70.6, 71.05, t); p.shRx = lerp(100, 160, k); p.elR = lerp(10, 0, k); p.ry = lerp(70, BOLT_TO_ALI + 30, smooth(k)); holdPhone = t < 70.95; }
       if (t > 69.8) p.red = 1 - smooth(invLerp(69.8, 70.6, t)) * 0.0;
     }
     if (t >= 71.7 && t < 78.6) {
@@ -439,11 +454,13 @@ export function makeTimeline(ctx) {
 
   // ───────── frame ─────────
   const handPos = new THREE.Vector3(), q = new THREE.Quaternion();
-  const PHONE_IN_HAND = { pos: [0.0, -0.075, 0.03], rot: [-1.3, 0.0, 0.0] };
+  const PHONE_IN_HAND = { pos: [0.0, -0.075, 0.03], rot: [-1.3, 0.0, Math.PI] };
   let cupBreakPos = new THREE.Vector3(1.25, 0.03, 0.75);
   function place(obj, parent, pos, rot) { if (obj.parent !== parent) parent.add(obj); obj.position.set(...pos); obj.rotation.set(...rot); }
 
-  function update(t) {
+  function update(tReal) {
+    REAL = tReal;
+    const t = toStory(tReal);
     // ── lighting / world state ──
     const night = smooth(invLerp(92.0, 92.35, t));
     const portalK = smooth(invLerp(93.0, 94.4, t));
@@ -540,11 +557,11 @@ export function makeTimeline(ctx) {
     } else if (hp === 'toss2') {
       if (phone.group.parent !== scene) scene.add(phone.group);
       const k = invLerp(79.9, 80.35, t);
-      phone.group.position.set(lerp(1.4, TABLE[0] - 0.05, k), lerp(1.2, 0.61, easeIn(k)) + Math.sin(clamp(k) * Math.PI) * 0.35, lerp(0.75, TABLE[2] + 0.12, k));
+      phone.group.position.set(lerp(1.4, TABLE[0] - 0.05, k), lerp(1.2, 0.633, easeIn(k)) + Math.sin(clamp(k) * Math.PI) * 0.35, lerp(0.75, TABLE[2] + 0.12, k));
       phone.group.rotation.set(k * 11 - Math.PI / 2, 0, k * 4);
     } else if (hp === 'table') {
       const buzz = t < 85.0 ? win(t, 80.35, 85.0, 0.1) : 0.3 * (Math.sin(t * 6) > 0.7 ? 1 : 0);
-      place(phone.group, scene, [TABLE[0] - 0.05 + noise(t * 60) * 0.012 * buzz, 0.606 + Math.abs(noise(t * 80)) * 0.006 * buzz, TABLE[2] + 0.12 + noise(t * 55 + 3) * 0.012 * buzz], [-Math.PI / 2, 0, 0.3 + noise(t * 40) * 0.25 * buzz]);
+      place(phone.group, scene, [TABLE[0] - 0.05 + noise(t * 60) * 0.012 * buzz, 0.633 + Math.abs(noise(t * 80)) * 0.006 * buzz, TABLE[2] + 0.12 + noise(t * 55 + 3) * 0.012 * buzz], [-Math.PI / 2, 0, 0.3 + noise(t * 40) * 0.25 * buzz]);
     }
     // phone vibration in hand (S12)
     if (t >= 78.25 && t < 79.9 && hp === 'hand') { phone.group.position.x += noise(t * 90) * 0.012; phone.group.rotation.z += noise(t * 70) * 0.3; }
@@ -559,7 +576,7 @@ export function makeTimeline(ctx) {
     phone.draw(screen);
     const scrB = screen.mode === 'glitch' ? 1.4 + Math.sin(t * 40) * 0.6 : screen.mode === 'countdown' ? 1.0 : 0.85;
     phone.screenM.color.setScalar(scrB);
-    phone.glow(screen.mode === 'glitch' ? 1.2 + Math.sin(t * 30) : screen.mode === 'countdown' ? 0.6 + (screen.flash || 0) : screen.mode === 'message' ? 0.9 : 0.15 + night * 0.5,
+    phone.glow(0.35 * (screen.mode === 'glitch' ? 1.2 + Math.sin(t * 30) : screen.mode === 'countdown' ? 0.6 + (screen.flash || 0) : screen.mode === 'message' ? 0.9 : 0.15 + night * 0.5),
       screen.mode === 'countdown' ? 0xff3020 : 0x8ec4ff);
 
     // tomatoes
@@ -627,22 +644,22 @@ export function makeTimeline(ctx) {
     if (silhouette.root.visible) {
       silhouette.pose({ x: PORTAL[0], z: PORTAL[2] + 0.05 + sil * 0.15, ry: 0, shLz: 14, shRz: 14, elL: 10, elR: 10, y: 0.05, smile: 0 });
       silhouette.root.scale.setScalar(0.98);
-      silhouette.setOpacity(sil);
+      silhouette.setOpacity(sil); // opaque: fades from portal-light colour to pure black
     }
-    nightFill.position.set(1.4, 1.6, -0.6); nightFill.intensity = 3.2 * portalK + 1.2 * portalOpen;
+    nightFill.position.set(1.4, 1.6, -0.6); nightFill.intensity = (1.3 * portalK + 0.5 * portalOpen) * (1 - 0.7 * smooth(invLerp(117.6, 118.0, t)));
 
     // ── post / grade ──
     const u = stage.grade.uniforms;
     const flash = Math.max(win(t, 2.6, 2.8, 0.04) * 0.4, win(t, 15.4, 15.62, 0.03) * 0.6, win(t, 92.0, 92.18, 0.03) * 0.5, win(t, 112.0, 112.4, 0.05) * 0.35);
     u.flash.value = flash; u.flashColor.value.set(t > 90 ? 0x8fc2ff : 0xfff0d8);
     u.seed.value = (t * 30) % 97;
-    u.vignette.value = lerp(0.35, 0.65, night);
+    u.vignette.value = lerp(0.35, 0.65, night) + 0.3 * smooth(invLerp(117.6, 118.0, t));
     u.aberr.value = 0.004 * shakeAt(t) + (t > 112 ? 0.002 * portalOpen : 0);
     u.tint.value.setRGB(lerp(1.02, 0.9, night), 1.0, lerp(0.97, 1.12, night));
     // fade to black at the very end
     u.fade.value = t >= 118.4 ? 1 : 0;
-    stage.bloom.strength = lerp(0.65, 0.95, night);
-    return { shot };
+    stage.bloom.strength = lerp(0.65, 0.72, night);
+    return { shot, t };
   }
   function bounceAfter(t, t0) { if (t < t0) return 0; const d = t - t0; return Math.abs(Math.sin(d * 9)) * 0.25 * Math.exp(-d * 5); }
   return { update };

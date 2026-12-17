@@ -224,7 +224,7 @@ export function makeWorld() {
   add(new THREE.BoxGeometry(0.5, 0.3, 3.4), std(0x1f6fc0, 0.5), root, [8.2, 2.75, 1.0]);
 
   // grape trellis (ishkom) over tapchan area (right-back)
-  const trel = new THREE.Group(); trel.position.set(3.6, 0, -3.2); root.add(trel); refs.trellis = trel;
+  const trel = new THREE.Group(); trel.position.set(4.3, 0, -3.2); root.add(trel); refs.trellis = trel; // left posts kept clear of the portal spot
   const pipeM = std(0x6d6f73, 0.5, 0.7);
   for (const [x, z] of [[-2, -1.6], [2, -1.6], [-2, 1.6], [2, 1.6]]) add(new THREE.CylinderGeometry(0.05, 0.05, 2.8, 8), pipeM, trel, [x, 1.4, z]);
   for (let i = -2; i <= 2; i += 0.5) add(new THREE.CylinderGeometry(0.02, 0.02, 3.4, 6), pipeM, trel, [i, 2.8, 0], [Math.PI / 2, 0, 0]);

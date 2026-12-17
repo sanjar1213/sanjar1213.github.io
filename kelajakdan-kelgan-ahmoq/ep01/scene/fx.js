@@ -333,7 +333,7 @@ export function makePortal(scene) {
         vec3 c = mix(vec3(0.05,0.25,1.0), vec3(0.4,0.85,1.0), sw*sw2);
         float rim = smoothstep(0.7, 0.98, r) * edge;
         float core = 1.0 - smoothstep(0.0, 0.55 + open*0.3, r);
-        vec3 col = c * (0.9 + rim*3.0) + vec3(0.7,0.9,1.0) * core * (0.6 + open*1.6);
+        vec3 col = c * (0.9 + rim*3.0) + vec3(0.7,0.9,1.0) * core * (0.45 + open*0.55);
         float alpha = edge * k * (0.55 + 0.45*sw + rim);
         gl_FragColor = vec4(col * 1.8, alpha);
       }`,
@@ -354,7 +354,7 @@ export function makePortal(scene) {
       if (camPos) { const c = camPos.clone(); c.y = pos.y; g.lookAt(c); }
       mat.uniforms.t.value = t; mat.uniforms.k.value = k; mat.uniforms.open.value = open;
       ring.scale.setScalar(1 + Math.sin(t * 7) * 0.01);
-      light.intensity = (18 + open * 25) * k;
+      light.intensity = (4 + open * 4) * k;
       sparks.forEach((s) => { const a = s.userData.ph + t * 2.2; s.position.set(Math.cos(a) * s.userData.r, Math.sin(a) * s.userData.r, 0.05 + Math.sin(a * 3) * 0.05); });
     },
   };

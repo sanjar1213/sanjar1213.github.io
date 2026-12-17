@@ -242,7 +242,7 @@ export function makeBolt() {
   }
   root.traverse((o) => { if (o.isMesh && o.material !== EYE) { o.castShadow = true; o.receiveShadow = true; } });
 
-  const blue = new THREE.Color(0x1e9bff), red = new THREE.Color(0xff0a06), tmp = new THREE.Color();
+  const blue = new THREE.Color(0x1e9bff), red = new THREE.Color(0xff0000), tmp = new THREE.Color();
   function pose(p0) {
     const p = { ...BOLT_REST, ...p0 };
     root.position.set(p.x, p.y, p.z); root.rotation.y = p.ry * DEG;
@@ -260,7 +260,7 @@ export function makeBolt() {
     legs.L.hp.rotation.x = -p.lgLx * DEG; legs.L.kn.rotation.x = p.knL * DEG;
     legs.R.hp.rotation.x = -p.lgRx * DEG; legs.R.kn.rotation.x = p.knR * DEG;
     tmp.copy(blue).lerp(red, clamp(p.red));
-    EYE.emissive.copy(tmp); EYE.emissiveIntensity = 2.2 * p.eyeGlow;
+    EYE.emissive.copy(tmp); EYE.emissiveIntensity = 2.2 * p.eyeGlow * (1 - 0.82 * clamp(p.red));
     GLOW.emissive.copy(blue).lerp(red, clamp(p.red) * 0.85); GLOW.emissiveIntensity = 3 * p.reactor;
     reactorLight.color.copy(GLOW.emissive); reactorLight.intensity = 0.6 * p.reactor;
     for (const e of eyes) {

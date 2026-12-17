@@ -16,9 +16,10 @@ const ali = makeAli(); scene.add(ali.root);
 const bolt = makeBolt(); scene.add(bolt.root);
 // the future-Ali silhouette: same model, all-black
 const silhouette = makeAli();
-const silM = new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true });
+const silM = new THREE.MeshBasicMaterial({ color: 0x000000 });
+const silFrom = new THREE.Color(0.72, 0.84, 1.0), silTo = new THREE.Color(0, 0, 0);
 silhouette.root.traverse((o) => { if (o.isMesh) { o.material = silM; o.castShadow = false; } });
-silhouette.setOpacity = (k) => { silM.opacity = k; };
+silhouette.setOpacity = (k) => { silM.color.copy(silFrom).lerp(silTo, Math.min(1, k * 1.25)); };
 silhouette.root.visible = false; scene.add(silhouette.root);
 
 const soft = world.T.soft;
@@ -72,8 +73,24 @@ function drawHud(g, t) {
   }
 }
 
-window.renderAt = (t) => {
-  tl.update(t);
+window.renderAt = (tReal) => {
+  const { t } = tl.update(tReal); // story time
   return st.frame((g) => drawHud(g, t));
+};
+// framing probe for tooling: projected head/hip positions + camera distance
+window.probe = (tReal) => {
+  const { t } = tl.update(tReal);
+  camera.updateMatrixWorld();
+  const out = { t: +t.toFixed(2), cam: camera.position.toArray().map((v) => +v.toFixed(2)) };
+  const v = new THREE.Vector3();
+  const pr = (name, obj) => {
+    if (!obj || !obj.visible) return;
+    obj.getWorldPosition(v); out[name + 'W'] = v.toArray().map((a) => +a.toFixed(2)); const d = v.distanceTo(camera.position); v.project(camera);
+    out[name] = [+v.x.toFixed(2), +v.y.toFixed(2), +d.toFixed(2), v.z < 1 ? 'front' : 'behind'];
+  };
+  pr('aliHead', ali.head); pr('aliRoot', ali.root); pr('boltHead', bolt.head); pr('boltRoot', bolt.root);
+  if (silhouette.root.visible) pr('silHead', silhouette.head);
+  pr('phone', fx.phone.group);
+  return out;
 };
 window.ready = true;
