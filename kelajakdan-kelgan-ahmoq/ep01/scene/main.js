@@ -93,4 +93,5 @@ window.probe = (tReal) => {
   pr('phone', fx.phone.group);
   return out;
 };
+window.__scene = scene;
 window.ready = true;

@@ -8,6 +8,16 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 export const W = 1080, H = 1920;
 
+// Kills NaN/Inf pixels (half-float overflow) before bloom, which would smear them into black blocks.
+const SanitizeShader = {
+  uniforms: { tDiffuse: { value: null } },
+  vertexShader: `varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);} `,
+  fragmentShader: `uniform sampler2D tDiffuse; varying vec2 vUv;
+    void main(){ vec4 c = texture2D(tDiffuse, vUv);
+      if (any(isnan(c)) || any(isinf(c))) c = vec4(0.0, 0.0, 0.0, 1.0);
+      gl_FragColor = vec4(min(c.rgb, vec3(60.0)), c.a); }`,
+};
+
 const GradeShader = {
   uniforms: {
     tDiffuse: { value: null }, vignette: { value: 0.35 }, fade: { value: 0 }, flash: { value: 0 },
@@ -51,6 +61,7 @@ export function createStage() {
   const composer = new EffectComposer(renderer, rt);
   composer.setPixelRatio(1); composer.setSize(W, H);
   composer.addPass(new RenderPass(scene, camera));
+  composer.addPass(new ShaderPass(SanitizeShader));
   const bloom = new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.65, 0.45, 2.2);
   composer.addPass(bloom);
   composer.addPass(new OutputPass());
