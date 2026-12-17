@@ -1,0 +1,11 @@
+name = "sanjar-chat"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+# Bot qaysi saytlardan so'rov qabul qilishi (vergul bilan). Lokal sinov uchun localhost ham qo'shilgan.
+ALLOWED_ORIGINS = "https://sanjar1213.github.io,http://localhost:8000,http://127.0.0.1:8000"
+
+# ANTHROPIC_API_KEY bu yerga yozilmaydi! U maxfiy kalit sifatida qo'shiladi:
+#   npx wrangler secret put ANTHROPIC_API_KEY

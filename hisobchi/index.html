@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.workers.dev; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Hisobchi SaaS landing</title>
 <meta name="claude:search" content="Kichik biznes uchun hisob-faktura xizmati: landing sahifa, kirish va ro'yxatdan o'tish formalari hamda kirgandan keyingi boshqaruv paneli (fakturalar jadvali, yangi faktura, holatlar, profil). Kobalt ko'k va oq, zamonaviy SaaS uslubi. Startap sayti, dashboard demo.">
@@ -540,5 +540,6 @@ setInterval(()=>{if(location.hash==='#panel'&&!sess())location.hash='kirish'},30
 route();
 }
 </script>
+<script src="/chat-widget.js" data-site="hisobchi" data-accent="#1240e0" data-title="Hisobchi yordamchisi" data-hello="Salom! Men Hisobchi yordamchisiman. Tariflar, imkoniyatlar yoki ro'yxatdan o'tish haqida so'rang." data-chips="Qaysi tarif menga mos?|Bepul sinov qanday ishlaydi?|Qaysi to'lov tizimlari bor?" defer></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://*.workers.dev; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Lojuvard kulolchilik do'koni</title>
 <meta name="claude:search" content="Qo'lda yasalgan ko'k-feruza sopol idishlar onlayn do'koni: katalog, filtr, qidiruv, savat, xaridor kabineti (kirish va ro'yxatdan o'tish), buyurtma rasmiylashtirish va buyurtmalar tarixi. Oq fon, chuqur lojuvard ko'k, feruza va oltin ranglar, chizilgan idishlar. Internet-magazin, e-commerce demo.">
@@ -463,5 +463,6 @@ $('co-acc').addEventListener('click',()=>{dO.close();openAcc()});
 all();header();
 }
 </script>
+<script src="/chat-widget.js" data-site="lojuvard" data-accent="#17307a" data-title="Lojuvard yordamchisi" data-hello="Assalomu alaykum! Men Lojuvard yordamchisiman. Idish tanlash, narx yoki yetkazish haqida so'rang." data-chips="Sovg'a uchun nima tavsiya qilasiz?|Yetkazish qancha turadi?|Qanday qaytarish mumkin?" defer></script>
 </body>
 </html>
